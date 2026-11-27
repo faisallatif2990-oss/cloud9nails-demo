@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Cloud 9 Nails — Nail Spa in North Hollywood</title>
+    <meta name="description" content="Cloud 9 Nails (Cloud 9 Nail Spa) on Lankershim Blvd, North Hollywood. Manicures, pedicures, gel, acrylics and nail art. Book an appointment online or call (818) 358-2154." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf6f1;
+        --bg-soft: #f3ece5;
+        --surface: #ffffff;
+        --ink: #2a2226;
+        --ink-2: #57494f;
+        --muted: #8a7a80;
+        --line: rgba(42, 34, 38, 0.12);
+        --accent: #7c2231;
+        --accent-deep: #5f1824;
+        --accent-soft: #f6e3e1;
+        --gold: #a98548;
+        --ok: #2e7d4f;
+        --ok-bg: #e5f2e9;
+        --err: #b3261e;
+        --shadow: 0 24px 48px -24px rgba(42, 34, 38, 0.25);
+        --r-card: 16px;
+        --r-ctl: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171114;
+          --bg-soft: #1f181c;
+          --surface: #241c20;
+          --ink: #f3eae7;
+          --ink-2: #cdbec2;
+          --muted: #9d8b91;
+          --line: rgba(243, 234, 231, 0.14);
+          --accent: #c65a6d;
+          --accent-deep: #e08b9a;
+          --accent-soft: #38222a;
+          --gold: #c9a86a;
+          --ok: #7bc79b;
+          --ok-bg: #1d2f26;
+          --err: #f0a49e;
+          --shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Jost", system-ui, sans-serif;
+        font-weight: 400;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      button, input, select { font: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+      .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+      @media (max-width: 640px) { .wrap { padding: 0 16px; } }
+
+      /* ---------- top strip + header ---------- */
+      .topstrip {
+        border-bottom: 1px solid var(--line);
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        color: var(--ink-2);
+      }
+      .topstrip .wrap { display: flex; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+      .topstrip a { text-decoration: none; }
+      .topstrip a:hover { color: var(--accent); }
+      @media (max-width: 640px) { .topstrip .addr { display: none; } .topstrip .wrap { justify-content: center; } }
+      header.site {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .site .wrap { display: flex; align-items: center; gap: 28px; padding-top: 12px; padding-bottom: 12px; }
+      .wordmark { text-decoration: none; line-height: 1; display: flex; flex-direction: column; gap: 2px; }
+      .wordmark .name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.7rem; font-weight: 600; letter-spacing: 0.01em; }
+      .wordmark .sub { font-size: 0.62rem; letter-spacing: 0.34em; color: var(--muted); font-weight: 500; }
+      nav.main { margin-left: auto; display: flex; align-items: center; gap: 28px; }
+      nav.main a { text-decoration: none; font-size: 0.82rem; letter-spacing: 0.14em; font-weight: 500; color: var(--ink-2); padding: 8px 2px; }
+      nav.main a:hover { color: var(--accent); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 1px solid var(--ink); background: transparent; color: var(--ink);
+        padding: 10px 22px; border-radius: var(--r-ctl); cursor: pointer;
+        font-size: 0.82rem; letter-spacing: 0.16em; font-weight: 500; text-decoration: none;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        min-height: 2.75rem;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent); }
+      .btn.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .btn.solid:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.solid { color: #1d1216; font-weight: 600; } .btn.solid:hover { color: #1d1216; } }
+      .btn.small { padding: 8px 16px; min-height: 2.5rem; }
+      @media (max-width: 860px) { nav.main a:not(.keep) { display: none; } nav.main { gap: 12px; } }
+      @media (max-width: 640px) {
+        .site .wrap { gap: 14px; }
+        .wordmark .name { font-size: 1.3rem; white-space: nowrap; }
+        .wordmark .sub { font-size: 0.55rem; letter-spacing: 0.28em; }
+        nav.main a { font-size: 0.74rem; letter-spacing: 0.08em; }
+        nav.main .btn.small { padding: 8px 12px; font-size: 0.72rem; letter-spacing: 0.1em; white-space: nowrap; }
+      }
+
+      /* ---------- hero ---------- */
+      .hero { border-bottom: 1px solid var(--line); }
+      .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 64px; }
+      @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; padding-bottom: 44px; } }
+      .hero .place { font-size: 0.8rem; letter-spacing: 0.22em; font-weight: 500; color: var(--accent); margin: 0 0 16px; }
+      .hero h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(2.6rem, 5.4vw, 4.3rem); line-height: 1.04; margin: 0 0 20px; }
+      .hero h1 em { font-style: italic; color: var(--accent); }
+      .hero .lede { font-size: 1.06rem; font-weight: 300; color: var(--ink-2); max-width: 30rem; margin: 0 0 28px; }
+      .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+      .rating { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--ink-2); }
+      .stars { position: relative; display: inline-block; line-height: 1; letter-spacing: 2px; font-size: 0.95rem; }
+      .stars .stars-bg { color: var(--line); }
+      .stars .stars-fg { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; color: var(--gold); }
+      .stage {
+        position: relative; border-radius: 20px; overflow: hidden;
+        background: radial-gradient(120% 90% at 50% 0%, var(--accent-soft) 0%, var(--bg-soft) 55%, var(--bg) 100%);
+        border: 1px solid var(--line);
+        min-height: 480px;
+      }
+      @media (max-width: 900px) { .stage { min-height: 360px; } }
+      .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+      .stage img.fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .stage .shadebar {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 14px 18px;
+        background: color-mix(in srgb, var(--surface) 82%, transparent);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--line);
+      }
+      .shade-name { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.15rem; }
+      .shade-name small { display: block; font-family: "Jost", sans-serif; font-style: normal; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--muted); }
+      .shades { display: flex; gap: 10px; }
+      .shade-dot {
+        width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent;
+        cursor: pointer; padding: 0; min-height: 36px;
+        box-shadow: inset 0 -6px 10px rgba(0,0,0,0.25), inset 0 4px 6px rgba(255,255,255,0.35);
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+      .shade-dot:hover { transform: translateY(-2px); }
+      .shade-dot[aria-pressed="true"] { border-color: var(--ink); }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 72px 0; }
+      @media (max-width: 640px) { section.block { padding: 52px 0; } }
+      .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 36px; }
+      .sec-head h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 0; line-height: 1.1; }
+      .sec-head p { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 22rem; font-weight: 300; }
+      @media (max-width: 640px) { .sec-head { flex-direction: column; gap: 8px; } }
+
+      .svc-list { border-top: 1px solid var(--line); }
+      .svc {
+        display: grid; grid-template-columns: 56px 1fr auto; gap: 20px; align-items: center;
+        padding: 24px 8px; border-bottom: 1px solid var(--line);
+        transition: background-color 0.18s ease;
+      }
+      .svc:hover { background: var(--bg-soft); }
+      .svc .num { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.3rem; color: var(--gold); }
+      .svc h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.65rem; margin: 0 0 4px; line-height: 1.15; }
+      .svc p { margin: 0; color: var(--ink-2); font-weight: 300; font-size: 0.96rem; max-width: 34rem; }
+      .svc .book-link {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: var(--r-ctl); padding: 10px 18px; cursor: pointer; min-height: 2.75rem;
+        font-size: 0.78rem; letter-spacing: 0.14em; font-weight: 500;
+        transition: border-color 0.18s ease, color 0.18s ease;
+        white-space: nowrap;
+      }
+      .svc .book-link:hover { border-color: var(--accent); color: var(--accent); }
+      @media (max-width: 640px) {
+        .svc { grid-template-columns: 1fr auto; gap: 6px 14px; padding: 20px 4px; }
+        .svc .num { display: none; }
+        .svc h3 { font-size: 1.4rem; }
+      }
+      .svc-note { margin-top: 18px; color: var(--muted); font-size: 0.9rem; font-weight: 300; }
+      .svc-note a { color: var(--accent); }
+
+      .looks { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .look-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+      @media (max-width: 900px) { .look-grid { grid-template-columns: repeat(2, 1fr); } }
+      .look { margin: 0; }
+      .look .ph { border-radius: var(--r-card); overflow: hidden; aspect-ratio: 3 / 4; border: 1px solid var(--line); }
+      .look img { width: 100%; height: 100%; object-fit: cover; }
+      .look figcaption { text-align: center; padding-top: 12px; }
+      .look .look-name { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.3rem; display: block; }
+      .look .look-sub { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--muted); }
+
+      .visit-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+      @media (max-width: 900px) { .visit-grid { grid-template-columns: 1fr; gap: 28px; } }
+      .visit-grid .ph { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+      .visit-grid .ph img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+      .visit-facts { display: grid; gap: 0; border-top: 1px solid var(--line); margin-top: 8px; }
+      .visit-facts div { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.98rem; }
+      .visit-facts dt { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.16em; font-weight: 500; padding-top: 3px; }
+      .visit-facts dd { margin: 0; }
+      .visit-facts a { color: var(--accent); text-decoration: none; }
+      .visit-facts a:hover { text-decoration: underline; }
+
+      /* ---------- booking ---------- */
+      .book-sec { background: var(--bg-soft); border-top: 1px solid var(--line); }
+      .book-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: var(--shadow); padding: 32px; max-width: 860px; margin: 0 auto;
+      }
+      @media (max-width: 640px) { .book-card { padding: 22px 18px; } }
+      .steps { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+      .steps span {
+        font-size: 0.74rem; letter-spacing: 0.16em; font-weight: 500; color: var(--muted);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
+      }
+      .steps span.on { color: #fff; background: var(--accent); border-color: var(--accent); }
+      @media (prefers-color-scheme: dark) { .steps span.on { color: #1d1216; } }
+      .steps span.done { color: var(--accent); border-color: var(--accent); }
+      .step-pane h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.6rem; margin: 0 0 18px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+      .chip {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: var(--r-ctl); padding: 10px 16px; cursor: pointer; min-height: 2.75rem;
+        font-size: 0.92rem; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      }
+      .chip:hover { border-color: var(--accent); }
+      .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #1d1216; font-weight: 600; } }
+      .chip:disabled { opacity: 0.38; cursor: not-allowed; text-decoration: line-through; }
+      .chip small { display: block; font-size: 0.72rem; letter-spacing: 0.08em; opacity: 0.75; }
+      .pane-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+      .btn.ghost { border-color: var(--line); }
+      .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+      .field { display: grid; gap: 6px; margin-bottom: 16px; }
+      .field label { font-size: 0.8rem; letter-spacing: 0.12em; font-weight: 500; color: var(--ink-2); }
+      .field input {
+        border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--bg);
+        color: var(--ink); padding: 12px 14px; min-height: 3rem; width: 100%;
+      }
+      .field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+      .form-err { color: var(--err); font-size: 0.9rem; min-height: 1.2em; margin: 4px 0 0; }
+      .confirm-box { text-align: center; padding: 12px 0 4px; }
+      .confirm-box .tick {
+        width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
+        background: var(--ok-bg); color: var(--ok); display: grid; place-items: center;
+      }
+      .confirm-box h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 2rem; margin: 0 0 8px; }
+      .confirm-box .ref { font-size: 0.82rem; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 18px; }
+      .confirm-box .ref b { color: var(--accent); font-size: 1rem; }
+      .confirm-sum { display: inline-grid; gap: 4px; text-align: left; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--r-card); padding: 16px 22px; margin-bottom: 22px; font-size: 0.98rem; }
+      .hidden { display: none !important; }
+
+      /* ---------- my appointments ---------- */
+      .my-lookup { display: flex; gap: 10px; flex-wrap: wrap; max-width: 560px; }
+      .my-lookup input {
+        flex: 1 1 220px; border: 1px solid var(--line); border-radius: var(--r-ctl);
+        background: var(--surface); color: var(--ink); padding: 12px 14px; min-height: 3rem;
+      }
+      .appt-list { display: grid; gap: 12px; margin-top: 24px; max-width: 720px; }
+      .appt {
+        display: flex; justify-content: space-between; gap: 16px; align-items: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 18px 20px;
+      }
+      .appt .a-svc { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; font-weight: 500; line-height: 1.2; }
+      .appt .a-meta { color: var(--ink-2); font-size: 0.9rem; font-weight: 300; }
+      .appt .a-ref { font-size: 0.74rem; letter-spacing: 0.16em; color: var(--muted); white-space: nowrap; }
+      .status { font-size: 0.74rem; letter-spacing: 0.14em; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); white-space: nowrap; }
+      .status.cancelled { background: var(--accent-soft); color: var(--accent); }
+      .empty-note { color: var(--muted); font-weight: 300; margin-top: 20px; }
+
+      /* ---------- footer ---------- */
+      footer.site { border-top: 1px solid var(--line); padding: 48px 0 36px; background: var(--bg-soft); }
+      .foot-grid { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-start; }
+      @media (min-width: 861px) {
+        .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 0.8fr; }
+      }
+      .foot-grid .col { display: grid; gap: 8px; font-size: 0.94rem; color: var(--ink-2); font-weight: 300; }
+      .foot-grid .col b { color: var(--ink); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.18em; }
+      .foot-grid a { text-decoration: none; }
+      .foot-grid a:hover { color: var(--accent); }
+      .foot-base { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; font-size: 0.84rem; color: var(--muted); }
+      @media (max-width: 640px) {
+        .foot-base { flex-direction: column; align-items: flex-start; gap: 4px; }
+        .foot-base .owner-link { padding-left: 0; }
+      }
+      .owner-link { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.84rem; letter-spacing: 0.08em; padding: 10px 6px; text-decoration: underline; text-underline-offset: 3px; }
+      .owner-link:hover { color: var(--accent); }
+
+      /* ---------- modal + dashboard ---------- */
+      .overlay {
+        position: fixed; inset: 0; z-index: 80; background: rgba(20, 12, 15, 0.55);
+        display: grid; place-items: center; padding: 16px;
+      }
+      .modal {
+        background: var(--surface); color: var(--ink); border-radius: 20px; border: 1px solid var(--line);
+        max-width: 420px; width: 100%; padding: 32px; box-shadow: var(--shadow);
+      }
+      .modal h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.8rem; margin: 0 0 6px; }
+      .modal p { color: var(--ink-2); font-weight: 300; margin: 0 0 20px; font-size: 0.95rem; }
+      .dash {
+        position: fixed; inset: 0; z-index: 70; overflow-y: auto; background: var(--bg); color: var(--ink);
+      }
+      .dash .wrap { padding-top: 32px; padding-bottom: 56px; }
+      .dash-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+      .dash-head h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 2.2rem; margin: 0; }
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+      @media (max-width: 640px) { .stat-row { grid-template-columns: 1fr 1fr 1fr; gap: 10px; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 20px; }
+      .stat .n { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.4rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+      .stat .l { font-size: 0.76rem; letter-spacing: 0.16em; color: var(--muted); font-weight: 500; margin-top: 6px; }
+      .dash h3.sec { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.6rem; margin: 32px 0 14px; }
+      .dash .appt { background: var(--surface); }
+      .cancel-btn {
+        border: 1px solid var(--line); background: transparent; color: var(--accent);
+        border-radius: var(--r-ctl); padding: 8px 14px; cursor: pointer; min-height: 2.5rem;
+        font-size: 0.78rem; letter-spacing: 0.1em; font-weight: 500; white-space: nowrap;
+      }
+      .cancel-btn:hover { border-color: var(--accent); }
+      .code-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 24px; max-width: 560px; }
+      .code-panel p { color: var(--ink-2); font-weight: 300; margin: 0 0 16px; font-size: 0.94rem; }
+      .ok-note { color: var(--ok); font-size: 0.9rem; min-height: 1.2em; margin-top: 6px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topstrip">
+      <div class="wrap">
+        <span class="addr">5142 Lankershim Blvd, North Hollywood, CA 91601</span>
+        <span>Call us — <a href="tel:+18183582154">(818) 358-2154</a></span>
+      </div>
+    </div>
+
+    <header class="site">
+      <div class="wrap">
+        <a class="wordmark" href="#top" aria-label="Cloud 9 Nails home">
+          <span class="name">Cloud 9</span>
+          <span class="sub">NAIL SPA</span>
+        </a>
+        <nav class="main" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#looks">Looks</a>
+          <a href="#visit">Visit</a>
+          <a href="#my" class="keep">My Appointments</a>
+          <a href="#book" class="btn solid small keep" style="color:#fff;">Book an appointment</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <p class="place">NAIL SPA — NORTH HOLLYWOOD</p>
+            <h1>Nails, finished <em>beautifully</em></h1>
+            <p class="lede">Manicures, spa pedicures, gel, acrylics and hand-painted nail art on Lankershim Blvd. Pick your service, pick your time — we will have the chair ready.</p>
+            <div class="cta-row">
+              <a class="btn solid" href="#book">Book an appointment</a>
+              <a class="btn" href="tel:+18183582154">Call (818) 358-2154</a>
+            </div>
+            <div class="rating" aria-label="Rated 3.5 out of 5 on Google, from 99 reviews">
+              <span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:70%">★★★★★</span></span>
+              <span><b>3.5</b> on Google · 99 reviews</span>
+            </div>
+          </div>
+          <div class="stage" id="stage" aria-label="Interactive 3D nail polish bottle — choose a shade">
+            <img class="fallback hidden" id="stageFallback" src="assets/hero-red.jpg" alt="Hands with a glossy cherry-red manicure" />
+            <div class="shadebar">
+              <div class="shade-name"><small>TRY A SHADE</small><span id="shadeName">Bordeaux</span></div>
+              <div class="shades" role="group" aria-label="Polish shades">
+                <button class="shade-dot" type="button" data-shade="Bordeaux" data-color="#6d1420" style="background:#6d1420" aria-pressed="true" aria-label="Bordeaux"></button>
+                <button class="shade-dot" type="button" data-shade="Cherry" data-color="#c8102e" style="background:#c8102e" aria-pressed="false" aria-label="Cherry"></button>
+                <button class="shade-dot" type="button" data-shade="Blush" data-color="#e3b7a4" style="background:#e3b7a4" aria-pressed="false" aria-label="Blush"></button>
+                <button class="shade-dot" type="button" data-shade="Pearl" data-color="#efe6da" style="background:#efe6da" aria-pressed="false" aria-label="Pearl"></button>
+                <button class="shade-dot" type="button" data-shade="Cocoa" data-color="#4a2c22" style="background:#4a2c22" aria-pressed="false" aria-label="Cocoa"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="block" id="services">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Services</h2>
+            <p>Five ways to leave with better nails. Choose one to start a booking.</p>
+          </div>
+          <div class="svc-list" id="svcList"></div>
+          <p class="svc-note">Prices are confirmed at the salon or by phone — <a href="tel:+18183582154">call (818) 358-2154</a> for today&rsquo;s menu.</p>
+        </div>
+      </section>
+
+      <!-- LOOKS -->
+      <section class="block looks" id="looks">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Looks to love</h2>
+            <p>Inspiration for your next set. For Cloud 9&rsquo;s own client work, see <a href="https://www.instagram.com/cloud9noho" target="_blank" rel="noopener" style="color:var(--accent);">@cloud9noho</a> on Instagram.</p>
+          </div>
+          <div class="look-grid">
+            <figure class="look">
+              <div class="ph"><img src="assets/hero-red.jpg" alt="Glossy cherry-red almond manicure" loading="lazy" /></div>
+              <figcaption><span class="look-name">Cherry Lacquer</span><span class="look-sub">GEL · ALMOND</span></figcaption>
+            </figure>
+            <figure class="look">
+              <div class="ph"><img src="assets/look-nude.jpg" alt="Soft nude pink manicure on interlaced hands" loading="lazy" /></div>
+              <figcaption><span class="look-name">Soft Nude</span><span class="look-sub">MANICURE · SQUOVAL</span></figcaption>
+            </figure>
+            <figure class="look">
+              <div class="ph"><img src="assets/look-art.jpg" alt="Floral and glitter nail art in pink tones" loading="lazy" /></div>
+              <figcaption><span class="look-name">Garden Party</span><span class="look-sub">NAIL ART · HAND-PAINTED</span></figcaption>
+            </figure>
+            <figure class="look">
+              <div class="ph"><img src="assets/look-softred.webp" alt="Short glossy red manicure, hands resting together" loading="lazy" /></div>
+              <figcaption><span class="look-name">Classic Red</span><span class="look-sub">MANICURE · SHORT &amp; ROUND</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISIT -->
+      <section class="block" id="visit">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Visit us</h2>
+            <p>On Lankershim Blvd in the NoHo Arts District.</p>
+          </div>
+          <div class="visit-grid">
+            <div>
+              <div class="ph"><img src="assets/salon-interior.jpg" alt="A calm, modern nail salon interior with manicure tables and a pedicure chair" loading="lazy" /></div>
+              <p style="margin:10px 2px 0;color:var(--muted);font-size:0.8rem;font-weight:300;">Interior photo for illustration — see the salon&rsquo;s own photos on <a href="https://www.instagram.com/cloud9noho" target="_blank" rel="noopener" style="color:var(--accent);">Instagram</a></p>
+            </div>
+            <div>
+              <dl class="visit-facts">
+                <div><dt>ADDRESS</dt><dd>5142 Lankershim Blvd<br />North Hollywood, CA 91601<br /><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Cloud%209%20Nails%205142%20Lankershim%20Blvd%20North%20Hollywood%20CA%2091601" target="_blank" rel="noopener">Get directions</a></dd></div>
+                <div><dt>PHONE</dt><dd><a href="tel:+18183582154">(818) 358-2154</a></dd></div>
+                <div><dt>INSTAGRAM</dt><dd><a href="https://www.instagram.com/cloud9noho" target="_blank" rel="noopener">@cloud9noho</a></dd></div>
+                <div><dt>FACEBOOK</dt><dd><a href="https://www.facebook.com/cloud9nailspa" target="_blank" rel="noopener">Cloud 9 Nail Spa</a></dd></div>
+                <div><dt>GOOGLE</dt><dd>Rated 3.5 · 99 reviews</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOKING -->
+      <section class="block book-sec" id="book">
+        <div class="wrap">
+          <div class="sec-head" style="justify-content:center;text-align:center;flex-direction:column;align-items:center;">
+            <h2>Book an appointment</h2>
+            <p style="max-width:26rem;">Three short steps. You will get a booking reference right away — keep it for your visit.</p>
+          </div>
+          <div class="book-card">
+            <div class="steps" aria-hidden="true">
+              <span id="stepTag1" class="on">1 · SERVICE</span>
+              <span id="stepTag2">2 · DAY &amp; TIME</span>
+              <span id="stepTag3">3 · YOUR DETAILS</span>
+            </div>
+
+            <div class="step-pane" id="pane1">
+              <h3>What are we doing?</h3>
+              <div class="chips" id="svcChips"></div>
+              <div class="pane-nav">
+                <span></span>
+                <button class="btn solid" id="toStep2" type="button" disabled>Continue</button>
+              </div>
+            </div>
+
+            <div class="step-pane hidden" id="pane2">
+              <h3>Pick a day</h3>
+              <div class="chips" id="dayChips" style="margin-bottom:24px;"></div>
+              <h3>Pick a time</h3>
+              <div class="chips" id="timeChips"></div>
+              <div class="pane-nav">
+                <button class="btn ghost" id="backTo1" type="button">Back</button>
+                <button class="btn solid" id="toStep3" type="button" disabled>Continue</button>
+              </div>
+            </div>
+
+            <div class="step-pane hidden" id="pane3">
+              <h3>Your details</h3>
+              <div class="field">
+                <label for="bkName">YOUR NAME</label>
+                <input id="bkName" type="text" autocomplete="name" placeholder="e.g. Maria Lopez" />
+              </div>
+              <div class="field">
+                <label for="bkPhone">PHONE NUMBER</label>
+                <input id="bkPhone" type="tel" autocomplete="tel" placeholder="e.g. (818) 555-0134" />
+              </div>
+              <p class="form-err" id="bkErr" role="alert"></p>
+              <div class="pane-nav">
+                <button class="btn ghost" id="backTo2" type="button">Back</button>
+                <button class="btn solid" id="confirmBtn" type="button">Confirm booking</button>
+              </div>
+            </div>
+
+            <div class="step-pane hidden" id="paneDone">
+              <div class="confirm-box">
+                <div class="tick" aria-hidden="true">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <h3>Appointment confirmed</h3>
+                <p class="ref">BOOKING REFERENCE<br /><b id="doneRef"></b></p>
+                <div class="confirm-sum" id="doneSum"></div>
+                <div class="cta-row" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                  <button class="btn" id="doneAnother" type="button">Book another</button>
+                  <a class="btn solid" href="#my" id="doneView">View my appointments</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY APPOINTMENTS -->
+      <section class="block" id="my">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>My appointments</h2>
+            <p>Enter the phone number you booked with to see your appointments.</p>
+          </div>
+          <form class="my-lookup" id="myForm">
+            <input id="myPhone" type="tel" autocomplete="tel" placeholder="Your phone number" aria-label="Your phone number" />
+            <button class="btn solid" type="submit">Find appointments</button>
+          </form>
+          <div class="appt-list" id="myList"></div>
+          <p class="empty-note hidden" id="myEmpty">No appointments found for that number yet. Book above and they will show here.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="col">
+            <span class="wordmark"><span class="name">Cloud 9</span><span class="sub">NAIL SPA</span></span>
+            <span>Manicures · Pedicures · Gel · Acrylics · Nail art</span>
+          </div>
+          <div class="col">
+            <b>VISIT</b>
+            <span>5142 Lankershim Blvd<br />North Hollywood, CA 91601</span>
+            <a href="tel:+18183582154">(818) 358-2154</a>
+          </div>
+          <div class="col">
+            <b>FOLLOW</b>
+            <a href="https://www.instagram.com/cloud9noho" target="_blank" rel="noopener">Instagram — @cloud9noho</a>
+            <a href="https://www.facebook.com/cloud9nailspa" target="_blank" rel="noopener">Facebook — Cloud 9 Nail Spa</a>
+          </div>
+          <div class="col">
+            <b>BOOK</b>
+            <a href="#book">Book an appointment</a>
+            <a href="#my">My appointments</a>
+          </div>
+        </div>
+        <div class="foot-base">
+          <span>© Cloud 9 Nails, North Hollywood</span>
+          <button class="owner-link" id="ownerOpen" type="button">Owner Sign-In</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- OWNER SIGN-IN MODAL -->
+    <div class="overlay hidden" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerTitle">
+      <div class="modal">
+        <h3 id="ownerTitle">Owner sign-in</h3>
+        <p>Enter the owner access code to open the dashboard.</p>
+        <form id="ownerForm">
+          <div class="field">
+            <label for="ownerCode">ACCESS CODE</label>
+            <input id="ownerCode" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" />
+          </div>
+          <p class="form-err" id="ownerErr" role="alert"></p>
+          <div style="display:flex;gap:10px;margin-top:14px;">
+            <button class="btn ghost" type="button" id="ownerCancel" style="flex:1;">Cancel</button>
+            <button class="btn solid" type="submit" style="flex:1;">Open dashboard</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- OWNER DASHBOARD -->
+    <div class="dash hidden" id="dash" aria-label="Owner dashboard">
+      <div class="wrap">
+        <div class="dash-head">
+          <div>
+            <h2>Owner dashboard</h2>
+            <p style="margin:4px 0 0;color:var(--muted);font-weight:300;">Cloud 9 Nails · appointments booked on this site</p>
+          </div>
+          <button class="btn" id="dashClose" type="button">Sign out</button>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><div class="n" id="statToday">0</div><div class="l">TODAY</div></div>
+          <div class="stat"><div class="n" id="statUpcoming">0</div><div class="l">UPCOMING</div></div>
+          <div class="stat"><div class="n" id="statTotal">0</div><div class="l">ALL BOOKINGS</div></div>
+        </div>
+        <h3 class="sec">Appointments</h3>
+        <div class="appt-list" id="dashList" style="max-width:none;margin-top:0;"></div>
+        <p class="empty-note hidden" id="dashEmpty">No appointments yet. New bookings made on the site will appear here.</p>
+
+        <h3 class="sec">Change owner access code</h3>
+        <div class="code-panel">
+          <p>Set a new code for opening this dashboard. You will need the current code to make the change.</p>
+          <form id="codeForm">
+            <div class="field">
+              <label for="curCode">CURRENT CODE</label>
+              <input id="curCode" type="password" inputmode="numeric" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="newCode">NEW CODE</label>
+              <input id="newCode" type="password" inputmode="numeric" autocomplete="off" />
+            </div>
+            <p class="form-err" id="codeErr" role="alert"></p>
+            <p class="ok-note" id="codeOk"></p>
+            <button class="btn solid" type="submit">Update access code</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+      "use strict";
+      /* ================= data ================= */
+      var SERVICES = [
+        { id: "manicure", name: "Manicure", desc: "Nail shaping, cuticle care and a polished finish — classic lacquer or a natural buff." },
+        { id: "pedicure", name: "Pedicure", desc: "A warm soak, careful shaping and massage, finished with the polish of your choice." },
+        { id: "gel", name: "Gel & Gel-X", desc: "Chip-resistant gel colour and Gel-X extensions, cured for a glossy, long-wearing finish." },
+        { id: "acrylics", name: "Acrylics", desc: "Sculpted length and strength, shaped to your hand — almond, coffin, square or stiletto." },
+        { id: "nailart", name: "Nail Art", desc: "Hand-painted designs, chrome, gems and seasonal art. Bring a photo of what you love." }
+      ];
+      var TIMES = ["10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM"];
+
+      var bookings = []; /* in-memory for this visit */
+      var refCounter = 0;
+      function makeRef() {
+        refCounter++;
+        var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", s = "";
+        for (var i = 0; i < 5; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+        return "C9-" + s;
+      }
+      function seedBookings() {
+        var names = [["Ariana M.", "(818) 555-0147"], ["Sofia R.", "(323) 555-0119"], ["Jasmine T.", "(818) 555-0173"], ["Priya K.", "(747) 555-0126"], ["Elena V.", "(818) 555-0198"]];
+        var plan = [
+          { d: 0, t: "11:00 AM", s: 2 }, { d: 0, t: "2:00 PM", s: 0 }, { d: 0, t: "4:00 PM", s: 4 },
+          { d: 1, t: "10:00 AM", s: 1 }, { d: 1, t: "1:00 PM", s: 3 }, { d: 2, t: "3:00 PM", s: 2 }
+        ];
+        plan.forEach(function (p, i) {
+          var dt = new Date(); dt.setDate(dt.getDate() + p.d);
+          bookings.push({
+            ref: makeRef(), service: SERVICES[p.s].name, serviceId: SERVICES[p.s].id,
+            dateISO: dt.toISOString().slice(0, 10), time: p.t,
+            name: names[i % names.length][0], phone: names[i % names.length][1], status: "Confirmed"
+          });
+        });
+      }
+      seedBookings();
+
+      function fmtDate(iso) {
+        var d = new Date(iso + "T12:00:00");
+        return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      }
+      function todayISO() { return new Date().toISOString().slice(0, 10); }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      /* ================= services list ================= */
+      var svcList = document.getElementById("svcList");
+      SERVICES.forEach(function (s, i) {
+        var row = document.createElement("div");
+        row.className = "svc";
+        row.innerHTML =
+          '<span class="num">0' + (i + 1) + '</span>' +
+          "<div><h3>" + esc(s.name) + "</h3><p>" + esc(s.desc) + "</p></div>" +
+          '<button class="book-link" type="button" data-book="' + s.id + '">BOOK</button>';
+        svcList.appendChild(row);
+      });
+
+      /* ================= booking flow ================= */
+      var sel = { service: null, date: null, time: null };
+      var svcChips = document.getElementById("svcChips");
+      SERVICES.forEach(function (s) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.textContent = s.name;
+        b.setAttribute("aria-pressed", "false"); b.dataset.id = s.id;
+        b.addEventListener("click", function () { pickService(s.id); });
+        svcChips.appendChild(b);
+      });
+      function pickService(id) {
+        sel.service = id;
+        Array.prototype.forEach.call(svcChips.children, function (c) {
+          c.setAttribute("aria-pressed", c.dataset.id === id ? "true" : "false");
+        });
+        document.getElementById("toStep2").disabled = false;
+      }
+      document.querySelectorAll("[data-book]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          pickService(btn.dataset.book);
+          showPane(1);
+          document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      var dayChips = document.getElementById("dayChips");
+      var dayList = [];
+      for (var d = 0; d < 7; d++) {
+        var dt = new Date(); dt.setDate(dt.getDate() + d);
+        dayList.push({ iso: dt.toISOString().slice(0, 10), label: dt.toLocaleDateString("en-US", { weekday: "short" }), sub: dt.toLocaleDateString("en-US", { month: "short", day: "numeric" }) });
+      }
+      dayList.forEach(function (day) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.dataset.iso = day.iso;
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = esc(day.label) + "<small>" + esc(day.sub) + "</small>";
+        b.addEventListener("click", function () {
+          sel.date = day.iso; sel.time = null;
+          Array.prototype.forEach.call(dayChips.children, function (c) {
+            c.setAttribute("aria-pressed", c.dataset.iso === day.iso ? "true" : "false");
+          });
+          buildTimes();
+          document.getElementById("toStep3").disabled = true;
+        });
+        dayChips.appendChild(b);
+      });
+
+      var timeChips = document.getElementById("timeChips");
+      function slotTaken(iso, t) {
+        return bookings.some(function (b) { return b.dateISO === iso && b.time === t && b.status !== "Cancelled"; });
+      }
+      function buildTimes() {
+        timeChips.innerHTML = "";
+        if (!sel.date) {
+          timeChips.innerHTML = '<span style="color:var(--muted);font-weight:300;">Choose a day first</span>';
+          return;
+        }
+        TIMES.forEach(function (t) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "chip"; b.textContent = t;
+          b.setAttribute("aria-pressed", sel.time === t ? "true" : "false");
+          if (slotTaken(sel.date, t)) { b.disabled = true; b.title = "Already booked"; }
+          b.addEventListener("click", function () {
+            sel.time = t;
+            Array.prototype.forEach.call(timeChips.children, function (c) {
+              if (c.classList.contains("chip")) c.setAttribute("aria-pressed", c.textContent === t ? "true" : "false");
+            });
+            document.getElementById("toStep3").disabled = false;
+          });
+          timeChips.appendChild(b);
+        });
+      }
+      buildTimes();
+
+      function showPane(n) {
+        [1, 2, 3].forEach(function (i) {
+          document.getElementById("pane" + i).classList.toggle("hidden", i !== n);
+          var tag = document.getElementById("stepTag" + i);
+          tag.classList.toggle("on", i === n);
+          tag.classList.toggle("done", i < n);
+        });
+        document.getElementById("paneDone").classList.add("hidden");
+      }
+      document.getElementById("toStep2").addEventListener("click", function () { showPane(2); });
+      document.getElementById("backTo1").addEventListener("click", function () { showPane(1); });
+      document.getElementById("toStep3").addEventListener("click", function () { showPane(3); });
+      document.getElementById("backTo2").addEventListener("click", function () { showPane(2); });
+
+      document.getElementById("confirmBtn").addEventListener("click", function () {
+        var name = document.getElementById("bkName").value.trim();
+        var phone = document.getElementById("bkPhone").value.trim();
+        var err = document.getElementById("bkErr");
+        if (name.length < 2) { err.textContent = "Please add your name so we can hold the chair for you."; return; }
+        if (phone.replace(/\D/g, "").length < 7) { err.textContent = "Please add a phone number we can reach you on."; return; }
+        err.textContent = "";
+        var svc = SERVICES.find(function (s) { return s.id === sel.service; });
+        var bk = {
+          ref: makeRef(), service: svc.name, serviceId: svc.id,
+          dateISO: sel.date, time: sel.time, name: name, phone: phone, status: "Confirmed"
+        };
+        bookings.push(bk);
+        [1, 2, 3].forEach(function (i) {
+          document.getElementById("pane" + i).classList.add("hidden");
+          var tag = document.getElementById("stepTag" + i);
+          tag.classList.remove("on"); tag.classList.add("done");
+        });
+        document.getElementById("paneDone").classList.remove("hidden");
+        document.getElementById("doneRef").textContent = bk.ref;
+        document.getElementById("doneSum").innerHTML =
+          "<span><b>" + esc(bk.service) + "</b></span>" +
+          "<span>" + esc(fmtDate(bk.dateISO)) + " · " + esc(bk.time) + "</span>" +
+          "<span>" + esc(bk.name) + " · " + esc(bk.phone) + "</span>" +
+          "<span style='color:var(--muted);font-size:0.88rem;'>Cloud 9 Nails · 5142 Lankershim Blvd · (818) 358-2154</span>";
+        document.getElementById("myPhone").value = phone;
+        renderMy(phone);
+        buildTimes();
+      });
+      document.getElementById("doneAnother").addEventListener("click", function () {
+        sel = { service: null, date: null, time: null };
+        Array.prototype.forEach.call(svcChips.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+        Array.prototype.forEach.call(dayChips.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+        document.getElementById("toStep2").disabled = true;
+        document.getElementById("toStep3").disabled = true;
+        buildTimes();
+        showPane(1);
+      });
+
+      /* ================= my appointments ================= */
+      function apptCard(b, withCancel) {
+        return '<div class="appt"><div><div class="a-svc">' + esc(b.service) + "</div>" +
+          '<div class="a-meta">' + esc(fmtDate(b.dateISO)) + " · " + esc(b.time) + " · " + esc(b.name) + " · " + esc(b.phone) + "</div></div>" +
+          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;">' +
+          '<span class="a-ref">' + esc(b.ref) + '</span>' +
+          '<span class="status' + (b.status === "Cancelled" ? " cancelled" : "") + '">' + esc(b.status.toUpperCase()) + "</span>" +
+          (withCancel && b.status !== "Cancelled" ? '<button class="cancel-btn" type="button" data-cancel="' + esc(b.ref) + '">CANCEL</button>' : "") +
+          "</div></div>";
+      }
+      function renderMy(phone) {
+        var digits = phone.replace(/\D/g, "");
+        var mine = bookings.filter(function (b) { return b.phone.replace(/\D/g, "") === digits && digits.length >= 7; });
+        mine.sort(function (a, b) { return (a.dateISO + a.time) < (b.dateISO + b.time) ? -1 : 1; });
+        var list = document.getElementById("myList");
+        list.innerHTML = mine.map(function (b) { return apptCard(b, false); }).join("");
+        document.getElementById("myEmpty").classList.toggle("hidden", mine.length > 0);
+        return mine.length;
+      }
+      document.getElementById("myForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        renderMy(document.getElementById("myPhone").value);
+      });
+
+      /* ================= owner gate + dashboard ================= */
+      var ownerHash = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
+      function sha256hex(str) {
+        if (window.crypto && crypto.subtle && window.TextEncoder) {
+          return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
+            return Array.prototype.map.call(new Uint8Array(buf), function (x) {
+              return ("0" + x.toString(16)).slice(-2);
+            }).join("");
+          });
+        }
+        return Promise.resolve(sha256Fallback(str));
+      }
+      /* Compact SHA-256 fallback for non-secure contexts */
+      function sha256Fallback(ascii) {
+        function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+        var maxWord = Math.pow(2, 32), result = "";
+        var words = [], asciiBitLength = ascii.length * 8;
+        var hash = (sha256Fallback.h = sha256Fallback.h || []), k = (sha256Fallback.k = sha256Fallback.k || []);
+        var primeCounter = k.length, isComposite = {};
+        for (var candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        ascii += "\x80";
+        while ((ascii.length % 64) - 56) ascii += "\x00";
+        for (var j = 0; j < ascii.length; j++) {
+          var code = ascii.charCodeAt(j);
+          if (code >> 8) return sha256hex(ascii); /* non-ascii: defer */
+          words[j >> 2] |= code << (((3 - j) % 4) * 8);
+        }
+        words[words.length] = (asciiBitLength / maxWord) | 0;
+        words[words.length] = asciiBitLength;
+        for (var block = 0; block < words.length;) {
+          var w = words.slice(block, (block += 16)), oldHash = hash;
+          hash = hash.slice(0, 8);
+          for (var t = 0; t < 64; t++) {
+            var w15 = w[t - 15], w2 = w[t - 2];
+            var a = hash[0], e = hash[4];
+            var temp1 = hash[7] +
+              (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) +
+              ((e & hash[5]) ^ (~e & hash[6])) +
+              k[t] +
+              (w[t] = t < 16 ? w[t] : (w[t - 16] +
+                (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) +
+                w[t - 7] +
+                (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+            var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) +
+              ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash = [(temp1 + temp2) | 0].concat(hash);
+            hash[4] = (hash[4] + temp1) | 0;
+          }
+          for (var u = 0; u < 8; u++) hash[u] = (hash[u] + oldHash[u]) | 0;
+        }
+        for (var v = 0; v < 8; v++) {
+          for (var b = 3; b + 1; b--) {
+            var byte = (hash[v] >> (b * 8)) & 255;
+            result += (byte < 16 ? "0" : "") + byte.toString(16);
+          }
+        }
+        return result;
+      }
+
+      var ownerModal = document.getElementById("ownerModal");
+      document.getElementById("ownerOpen").addEventListener("click", function () {
+        ownerModal.classList.remove("hidden");
+        document.getElementById("ownerErr").textContent = "";
+        document.getElementById("ownerCode").value = "";
+        setTimeout(function () { document.getElementById("ownerCode").focus(); }, 30);
+      });
+      document.getElementById("ownerCancel").addEventListener("click", function () {
+        ownerModal.classList.add("hidden");
+      });
+      ownerModal.addEventListener("click", function (e) { if (e.target === ownerModal) ownerModal.classList.add("hidden"); });
+      document.getElementById("ownerForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var code = document.getElementById("ownerCode").value;
+        sha256hex(code).then(function (h) {
+          if (h === ownerHash) {
+            ownerModal.classList.add("hidden");
+            openDash();
+          } else {
+            document.getElementById("ownerErr").textContent = "That code did not match. Please try again.";
+          }
+        });
+      });
+
+      function renderDash() {
+        var sorted = bookings.slice().sort(function (a, b) {
+          return (a.dateISO + a.time) < (b.dateISO + b.time) ? -1 : 1;
+        });
+        var t = todayISO();
+        document.getElementById("statToday").textContent = bookings.filter(function (b) { return b.dateISO === t && b.status !== "Cancelled"; }).length;
+        document.getElementById("statUpcoming").textContent = bookings.filter(function (b) { return b.dateISO >= t && b.status !== "Cancelled"; }).length;
+        document.getElementById("statTotal").textContent = bookings.length;
+        document.getElementById("dashList").innerHTML = sorted.map(function (b) { return apptCard(b, true); }).join("");
+        document.getElementById("dashEmpty").classList.toggle("hidden", bookings.length > 0);
+        document.querySelectorAll("[data-cancel]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var bk = bookings.find(function (x) { return x.ref === btn.dataset.cancel; });
+            if (bk) { bk.status = "Cancelled"; renderDash(); buildTimes(); }
+          });
+        });
+      }
+      function openDash() {
+        renderDash();
+        document.getElementById("dash").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        document.getElementById("dash").scrollTop = 0;
+      }
+      document.getElementById("dashClose").addEventListener("click", function () {
+        document.getElementById("dash").classList.add("hidden");
+        document.body.style.overflow = "";
+      });
+      document.getElementById("codeForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var cur = document.getElementById("curCode").value;
+        var nw = document.getElementById("newCode").value;
+        var err = document.getElementById("codeErr"), ok = document.getElementById("codeOk");
+        err.textContent = ""; ok.textContent = "";
+        if (nw.length < 4) { err.textContent = "The new code needs at least 4 characters."; return; }
+        sha256hex(cur).then(function (h) {
+          if (h !== ownerHash) { err.textContent = "The current code did not match."; return; }
+          sha256hex(nw).then(function (nh) {
+            ownerHash = nh;
+            ok.textContent = "Access code updated. Use the new code next time you sign in.";
+            document.getElementById("curCode").value = "";
+            document.getElementById("newCode").value = "";
+          });
+        });
+      });
+
+      /* ================= 3D polish bottle ================= */
+      (function initStage() {
+        var stage = document.getElementById("stage");
+        var fallbackImg = document.getElementById("stageFallback");
+        var shadeNameEl = document.getElementById("shadeName");
+        var currentColor = new (window.THREE ? THREE.Color : Object)(0x6d1420);
+        var targetColor = window.THREE ? new THREE.Color(0x6d1420) : null;
+
+        document.querySelectorAll(".shade-dot").forEach(function (dot) {
+          dot.addEventListener("click", function () {
+            document.querySelectorAll(".shade-dot").forEach(function (d) { d.setAttribute("aria-pressed", "false"); });
+            dot.setAttribute("aria-pressed", "true");
+            shadeNameEl.textContent = dot.dataset.shade;
+            if (targetColor) targetColor.set(dot.dataset.color);
+          });
+        });
+
+        if (!window.THREE) { fallbackImg.classList.remove("hidden"); return; }
+        var renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        } catch (e) { fallbackImg.classList.remove("hidden"); return; }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        stage.insertBefore(renderer.domElement, stage.firstChild);
+
+        var scene = new THREE.Scene();
+        var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+        camera.position.set(0, 1.6, 7.2);
+        camera.lookAt(0, 0.6, 0);
+
+        scene.add(new THREE.AmbientLight(0xfff4ec, 0.55));
+        var key = new THREE.DirectionalLight(0xffffff, 1.05);
+        key.position.set(3.5, 6, 4);
+        key.castShadow = true;
+        key.shadow.mapSize.set(1024, 1024);
+        scene.add(key);
+        var rim = new THREE.DirectionalLight(0xffd9c9, 0.5);
+        rim.position.set(-4, 3, -3);
+        scene.add(rim);
+
+        var group = new THREE.Group();
+        scene.add(group);
+
+        /* bottle body — lathe profile */
+        var pts = [];
+        var profile = [
+          [0.0, 0.0], [0.78, 0.0], [0.95, 0.10], [1.0, 0.35], [1.0, 1.15],
+          [0.94, 1.42], [0.70, 1.62], [0.42, 1.72], [0.40, 1.86]
+        ];
+        profile.forEach(function (p) { pts.push(new THREE.Vector2(p[0], p[1])); });
+        var glassMat = new THREE.MeshPhysicalMaterial({
+          color: 0xffffff, metalness: 0, roughness: 0.05,
+          transparent: true, opacity: 0.28, clearcoat: 1, clearcoatRoughness: 0.08,
+          side: THREE.DoubleSide
+        });
+        var glass = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), glassMat);
+        glass.castShadow = true;
+        group.add(glass);
+
+        /* lacquer inside */
+        var pts2 = [];
+        profile.slice(0, 7).forEach(function (p) { pts2.push(new THREE.Vector2(p[0] * 0.9, p[1] * 0.94 + 0.05)); });
+        var lacquerMat = new THREE.MeshPhysicalMaterial({
+          color: 0x6d1420, metalness: 0.1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05
+        });
+        var lacquer = new THREE.Mesh(new THREE.LatheGeometry(pts2, 48), lacquerMat);
+        group.add(lacquer);
+
+        /* neck ring + cap */
+        var ring = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.43, 0.43, 0.10, 48),
+          new THREE.MeshStandardMaterial({ color: 0xc9a36a, metalness: 1, roughness: 0.28 })
+        );
+        ring.position.y = 1.90;
+        group.add(ring);
+        var cap = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.40, 0.44, 1.05, 48),
+          new THREE.MeshPhysicalMaterial({ color: 0x1c1518, metalness: 0.3, roughness: 0.32, clearcoat: 0.8 })
+        );
+        cap.position.y = 2.48;
+        cap.castShadow = true;
+        group.add(cap);
+
+        /* label */
+        var lc = document.createElement("canvas"); lc.width = 512; lc.height = 256;
+        var g = lc.getContext("2d");
+        g.fillStyle = "#faf6f1"; g.fillRect(0, 0, 512, 256);
+        g.fillStyle = "#2a2226"; g.textAlign = "center";
+        g.font = "600 84px Georgia, serif"; g.fillText("cloud 9", 256, 118);
+        g.font = "28px Georgia, serif"; g.fillStyle = "#8a7a80";
+        g.fillText("N A I L   S P A", 256, 168);
+        var labelTex = new THREE.CanvasTexture(lc);
+        var label = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.012, 1.012, 0.62, 48, 1, true, -0.62, 1.24),
+          new THREE.MeshStandardMaterial({ map: labelTex, roughness: 0.6 })
+        );
+        label.position.y = 0.78;
+        group.add(label);
+
+        /* floating gloss pearls in the shade colour family */
+        var pearls = [];
+        var pearlGeo = new THREE.SphereGeometry(0.14, 24, 24);
+        [[-1.7, 2.5, -0.4, 0xe3b7a4], [1.8, 1.6, -0.6, 0xefe6da], [1.5, 3.1, 0.3, 0xc8102e], [-1.6, 0.9, 0.5, 0xc9a36a]].forEach(function (p) {
+          var m = new THREE.Mesh(pearlGeo, new THREE.MeshPhysicalMaterial({ color: p[3], roughness: 0.15, clearcoat: 1 }));
+          m.position.set(p[0], p[1], p[2]);
+          m.userData.baseY = p[1];
+          group.add(m); pearls.push(m);
+        });
+
+        /* ground shadow catcher */
+        var ground = new THREE.Mesh(
+          new THREE.CircleGeometry(2.6, 48),
+          new THREE.ShadowMaterial({ opacity: 0.16 })
+        );
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -0.02;
+        ground.receiveShadow = true;
+        scene.add(ground);
+        group.position.y = -1.35;
+
+        function resize() {
+          var w = stage.clientWidth, h = stage.clientHeight;
+          if (!w || !h) return;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var dragging = false, lastX = 0, velY = 0.0035, tiltX = 0, tiltY = 0, tX = 0, tY = 0;
+        var el = renderer.domElement;
+        el.addEventListener("pointerdown", function (e) { dragging = true; lastX = e.clientX; });
+        window.addEventListener("pointerup", function () { dragging = false; });
+        window.addEventListener("pointermove", function (e) {
+          if (dragging) {
+            var dx = e.clientX - lastX; lastX = e.clientX;
+            group.rotation.y += dx * 0.012;
+          }
+          var r = stage.getBoundingClientRect();
+          if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+            tY = ((e.clientX - r.left) / r.width - 0.5) * 0.5;
+            tX = ((e.clientY - r.top) / r.height - 0.5) * 0.3;
+          }
+        });
+
+        var visible = true;
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(stage);
+        }
+        var clock = new THREE.Clock();
+        (function animate() {
+          requestAnimationFrame(animate);
+          if (!visible || document.hidden) return;
+          var t = clock.getElapsedTime();
+          if (!dragging && !reduceMotion) group.rotation.y += velY; /* one direction, always */
+          tiltX += (tX - tiltX) * 0.05;
+          tiltY += (tY - tiltY) * 0.05;
+          group.rotation.x = tiltX;
+          group.position.y = -1.35 + (reduceMotion ? 0 : Math.sin(t * 0.9) * 0.05);
+          pearls.forEach(function (p, i) {
+            p.position.y = p.userData.baseY + (reduceMotion ? 0 : Math.sin(t * 1.1 + i * 1.7) * 0.09);
+          });
+          lacquerMat.color.lerp(targetColor, 0.06);
+          renderer.render(scene, camera);
+        })();
+      })();
+    </script>
+  </body>
+</html>

@@ -783,7 +783,7 @@
       }
 
       /* ================= shade picker + stage ================= */
-      var sel = { service: null, tone: "Blush", date: null, time: null };
+      var sel = { services: [], tone: "Blush", date: null, time: null };
       var arch = document.getElementById("arch");
       var archVideo = document.getElementById("archVideo");
       var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -917,7 +917,7 @@
           if (willOpen) setSvcOpen(entry, true);
         });
         card.querySelector(".svc-book").addEventListener("click", function () {
-          pickService(s.id);
+          addService(s.id);
           Object.keys(svcCards).forEach(function (k) { svcCards[k].confirm.classList.add("hidden"); });
           entry.confirm.textContent = "Selected — " + s.name + " is set in the booking form below.";
           entry.confirm.classList.remove("hidden");
@@ -957,17 +957,31 @@
         var b = document.createElement("button");
         b.type = "button"; b.className = "pill rose"; b.textContent = s.name;
         b.dataset.id = s.id; b.setAttribute("aria-pressed", "false");
-        b.addEventListener("click", function () { pickService(s.id); });
+        b.addEventListener("click", function () { toggleService(s.id); });
         svcPills.appendChild(b);
       });
-      function pickService(id) {
-        sel.service = id;
+      function updateServiceUI() {
         Array.prototype.forEach.call(svcPills.children, function (c) {
-          c.setAttribute("aria-pressed", c.dataset.id === id ? "true" : "false");
+          c.setAttribute("aria-pressed", sel.services.indexOf(c.dataset.id) !== -1 ? "true" : "false");
         });
         Object.keys(svcCards).forEach(function (k) {
-          svcCards[k].card.classList.toggle("selected", k === id);
+          svcCards[k].card.classList.toggle("selected", sel.services.indexOf(k) !== -1);
         });
+      }
+      function toggleService(id) {
+        var i = sel.services.indexOf(id);
+        if (i !== -1) sel.services.splice(i, 1);
+        else sel.services.push(id);
+        updateServiceUI();
+      }
+      function addService(id) {
+        if (sel.services.indexOf(id) === -1) sel.services.push(id);
+        updateServiceUI();
+      }
+      function selectedServices() {
+        return sel.services.map(function (id) {
+          return SERVICES.find(function (s) { return s.id === id; });
+        }).filter(function (s) { return !!s; });
       }
 
       var dayPills = document.getElementById("dayPills");
@@ -1036,7 +1050,7 @@
         var err = document.getElementById("bkErr");
         var name = document.getElementById("bkName").value.trim();
         var phone = document.getElementById("bkPhone").value.trim();
-        if (!sel.service) { err.textContent = "Pick a service first — tap one of the nine services above."; return; }
+        if (!sel.services.length) { err.textContent = "Pick a service first — tap one of the nine services above."; return; }
         if (!sel.date) { err.textContent = "Pick a day for your visit."; return; }
         if (!sel.time) { err.textContent = "Pick a time — the dark pill marks your slot."; return; }
         if (name.length < 2) { err.textContent = "Please add your name so we can hold the chair for you."; return; }
@@ -1047,9 +1061,12 @@
         cta.classList.add("saving");
         cta.textContent = "Saving your spot…";
         setTimeout(function () {
-          var svc = SERVICES.find(function (s) { return s.id === sel.service; });
+          var chosen = selectedServices();
+          var chosenNames = chosen.map(function (s) { return s.name; });
           var bk = {
-            ref: makeRef(), service: svc.name, serviceId: svc.id, tone: sel.tone,
+            ref: makeRef(), service: chosenNames.join(" + "), services: chosenNames,
+            serviceId: chosen.length ? chosen[0].id : null,
+            serviceIds: chosen.map(function (s) { return s.id; }), tone: sel.tone,
             dateISO: sel.date, time: sel.time, name: name, phone: phone, status: "Confirmed"
           };
           bookings.push(bk);
@@ -1072,8 +1089,8 @@
       });
       document.getElementById("doneAnother").addEventListener("click", function () {
         /* "Book another" starts completely fresh: name and phone cleared,
-           service, day and time selections all cleared. */
-        sel.service = null;
+           all selected services, day and time selections all cleared. */
+        sel.services = [];
         sel.date = null;
         sel.time = null;
         Array.prototype.forEach.call(svcPills.children, function (c) {
@@ -1096,7 +1113,8 @@
 
       /* ================= my appointments ================= */
       function apptCard(b, withCancel) {
-        return '<div class="appt"><div><div class="a-svc">' + esc(b.service) + "</div>" +
+        var svcLabel = (b.services && b.services.length) ? b.services.join(" + ") : (b.service || "");
+        return '<div class="appt"><div><div class="a-svc">' + esc(svcLabel) + "</div>" +
           '<div class="a-meta">' + esc(fmtDate(b.dateISO)) + " · " + esc(b.time) + " · " + esc(b.tone || "") + " · " + esc(b.name) + " · " + esc(b.phone) + "</div></div>" +
           '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;">' +
           '<span class="a-ref">' + esc(b.ref) + '</span>' +

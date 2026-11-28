@@ -400,7 +400,7 @@
     <header class="bar">
       <div class="wrap">
         <a class="logo" href="#top" aria-label="Cloud 9 Nails — home">
-          <img class="badge" src="assets/logo.png" alt="Cloud 9 Nails logo" width="660" height="660" />
+          <img class="badge" src="assets/logo.png" alt="Cloud 9 Nails logo" width="256" height="256" />
         </a>
         <nav class="main" aria-label="Main">
           <a href="#shades">Shades</a>
@@ -565,7 +565,7 @@
         <div class="foot-grid">
           <div class="col">
             <a class="logo" href="#top" aria-label="Cloud 9 Nails — back to top">
-              <img class="badge" src="assets/logo.png" alt="Cloud 9 Nails logo" width="660" height="660" />
+              <img class="badge" src="assets/logo.png" alt="Cloud 9 Nails logo" width="256" height="256" />
             </a>
             <span>Acrylics · Gel X · Hard Gel · Dip Powder · Manicures · Pedicures · Nail Art · Waxing · Lashes</span>
           </div>
@@ -766,14 +766,27 @@
         });
         archVideo.load();
       }
-      /* Warm the other shade films in the background so a switch is instant. */
+      /* Only the shade on screen loads with the page. The other films are
+         fetched lazily: when a shade row is hovered or focused, and during
+         idle time after the page has loaded — never upfront. */
+      var warmed = {};
+      function warmFilm(t) {
+        if (!t || warmed[t.film] || t.film === archVideo.getAttribute("src")) return;
+        warmed[t.film] = true;
+        var v = document.createElement("video");
+        v.preload = "auto"; v.muted = true; v.src = t.film;
+      }
       window.addEventListener("load", function () {
-        TONES.forEach(function (t) {
-          if (t.film !== archVideo.getAttribute("src")) {
-            var v = document.createElement("video");
-            v.preload = "auto"; v.muted = true; v.src = t.film;
-          }
-        });
+        var queue = TONES.filter(function (t) { return t.film !== archVideo.getAttribute("src"); });
+        function next(deadline) {
+          while (queue.length && deadline && deadline.timeRemaining() > 5) warmFilm(queue.shift());
+          if (queue.length) schedule();
+        }
+        function schedule() {
+          if (window.requestIdleCallback) window.requestIdleCallback(next, { timeout: 4000 });
+          else window.setTimeout(function () { warmFilm(queue.shift()); if (queue.length) schedule(); }, 1200);
+        }
+        schedule();
       });
       var toneList = document.getElementById("toneList");
 
@@ -784,6 +797,8 @@
         b.setAttribute("aria-label", "Shade: " + t.name);
         b.innerHTML = '<span><span class="t-name">' + esc(t.name) + '</span><span class="t-desc">' + esc(t.desc) + "</span></span>";
         b.addEventListener("click", function () { pickTone(t.name); });
+        b.addEventListener("pointerenter", function () { warmFilm(t); });
+        b.addEventListener("focus", function () { warmFilm(t); });
         toneList.appendChild(b);
       });
 

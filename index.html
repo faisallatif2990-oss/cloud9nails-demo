@@ -101,23 +101,12 @@
       .hero-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 1.02; }
 
       /* ---------- craft ---------- */
-      .craft { position: relative; min-height: 92vh; display: flex; align-items: flex-end; overflow: hidden; }
-      .craft img.bg, .craft video.bg {
-        position: absolute; inset: 0; width: 100%; height: 100%;
-        object-fit: cover; object-position: 50% 38%;
+      .craft { background: var(--cream); padding: 72px 0; }
+      .craft video {
+        display: block; margin: 0 auto;
+        width: min(460px, calc(100vw - 40px)); height: auto;
+        max-height: 90vh; object-fit: contain;
       }
-      .craft-caption { position: relative; padding: 0 40px 54px; max-width: 1240px; margin: 0 auto; width: 100%; }
-      .craft-caption h2 {
-        font-family: var(--serif); font-style: italic; font-weight: 500;
-        font-size: clamp(2.1rem, 4.4vw, 3.4rem); color: var(--ink); line-height: 1.15;
-        text-shadow: 0 1px 14px rgba(253, 250, 243, 0.75);
-      }
-      .craft-caption p {
-        margin-top: 10px; font-size: 1.02rem; color: var(--ink);
-        text-shadow: 0 1px 10px rgba(253, 250, 243, 0.8);
-      }
-      .craft-caption p a { text-decoration: none; }
-      .craft-caption p a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
       /* ---------- shades ---------- */
       .shades { padding: 96px 0 104px; }
@@ -247,8 +236,7 @@
         .book-pill { padding: 11px 22px; }
         .hero { padding: 40px 0 60px; }
         .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-        .craft { min-height: 78vh; }
-        .craft-caption { padding: 0 22px 40px; }
+        .craft { padding: 48px 0; }
         .shades { padding: 64px 0 72px; }
         .shade-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 44px; }
         .shade-photo { max-width: 360px; margin: 0 auto; width: 100%; }
@@ -292,12 +280,8 @@
       </section>
 
       <!-- 2 · CRAFT -->
-      <section class="craft" aria-label="Colour, stroke by stroke">
-        <video class="bg" src="assets/craft-film.mp4" poster="assets/craft-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A brush laying a wet pearlescent stroke onto a long almond nail, the hand held steady as the polish is painted on"></video>
-        <div class="craft-caption">
-          <h2>Colour, stroke by stroke</h2>
-          <p>Precision application · Pearlescent pink · <a href="#booking">Book now</a></p>
-        </div>
+      <section class="craft" aria-label="Polish being painted onto a nail">
+        <video src="assets/craft-video.mp4" poster="assets/craft-video-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A brush painting pearlescent pink polish onto a long almond nail, the finger held steady"></video>
       </section>
 
       <!-- 3 · CHOOSE YOUR SHADE -->

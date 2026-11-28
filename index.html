@@ -168,12 +168,14 @@
 
       .svc-list { border-top: 1px solid var(--line); }
       .svc {
-        display: grid; grid-template-columns: 56px 1fr auto; gap: 20px; align-items: center;
+        display: grid; grid-template-columns: 44px 190px 1fr auto; gap: 22px; align-items: center;
         padding: 24px 8px; border-bottom: 1px solid var(--line);
         transition: background-color 0.18s ease;
       }
       .svc:hover { background: var(--bg-soft); }
       .svc .num { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.3rem; color: var(--gold); }
+      .svc .ph { border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--line); }
+      .svc .ph img { width: 100%; height: 100%; object-fit: cover; }
       .svc h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.65rem; margin: 0 0 4px; line-height: 1.15; }
       .svc p { margin: 0; color: var(--ink-2); font-weight: 300; font-size: 0.96rem; max-width: 34rem; }
       .svc .book-link {
@@ -185,8 +187,9 @@
       }
       .svc .book-link:hover { border-color: var(--accent); color: var(--accent); }
       @media (max-width: 640px) {
-        .svc { grid-template-columns: 1fr auto; gap: 6px 14px; padding: 20px 4px; }
+        .svc { grid-template-columns: 1fr auto; gap: 12px 14px; padding: 20px 4px; }
         .svc .num { display: none; }
+        .svc .ph { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
         .svc h3 { font-size: 1.4rem; }
       }
       .svc-note { margin-top: 18px; color: var(--muted); font-size: 0.9rem; font-weight: 300; }
@@ -638,11 +641,11 @@
       "use strict";
       /* ================= data ================= */
       var SERVICES = [
-        { id: "manicure", name: "Manicure", desc: "Nail shaping, cuticle care and a polished finish — classic lacquer or a natural buff." },
-        { id: "pedicure", name: "Pedicure", desc: "A warm soak, careful shaping and massage, finished with the polish of your choice." },
-        { id: "gel", name: "Gel & Gel-X", desc: "Chip-resistant gel colour and Gel-X extensions, cured for a glossy, long-wearing finish." },
-        { id: "acrylics", name: "Acrylics", desc: "Sculpted length and strength, shaped to your hand — almond, coffin, square or stiletto." },
-        { id: "nailart", name: "Nail Art", desc: "Hand-painted designs, chrome, gems and seasonal art. Bring a photo of what you love." }
+        { id: "manicure", name: "Manicure", desc: "Nail shaping, cuticle care and a polished finish — classic lacquer or a natural buff.", img: "assets/svc-manicure.jpg", alt: "A nail technician giving a client a manicure at a salon table" },
+        { id: "pedicure", name: "Pedicure", desc: "A warm soak, careful shaping and massage, finished with the polish of your choice.", img: "assets/pedicure.jpg", alt: "A spa pedicure in progress, feet resting over the pedicure basin" },
+        { id: "gel", name: "Gel & Gel-X", desc: "Chip-resistant gel colour and Gel-X extensions, cured for a glossy, long-wearing finish.", img: "assets/svc-gel.jpg", alt: "A hand curing under a UV lamp during a gel manicure" },
+        { id: "acrylics", name: "Acrylics", desc: "Sculpted length and strength, shaped to your hand — almond, coffin, square or stiletto.", img: "assets/svc-acrylics.jpg", alt: "Long almond acrylic nails with a French finish" },
+        { id: "nailart", name: "Nail Art", desc: "Hand-painted designs, chrome, gems and seasonal art. Bring a photo of what you love.", img: "assets/svc-nailart.jpg", alt: "Colourful hand-painted nail art, a different design on every nail" }
       ];
       var TIMES = ["10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM"];
 
@@ -689,6 +692,7 @@
         row.className = "svc";
         row.innerHTML =
           '<span class="num">0' + (i + 1) + '</span>' +
+          '<div class="ph"><img src="' + s.img + '" alt="' + esc(s.alt) + '" loading="lazy" /></div>' +
           "<div><h3>" + esc(s.name) + "</h3><p>" + esc(s.desc) + "</p></div>" +
           '<button class="book-link" type="button" data-book="' + s.id + '">BOOK</button>';
         svcList.appendChild(row);

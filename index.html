@@ -244,8 +244,26 @@
         margin-left: auto; font-family: "Jost", sans-serif; font-style: normal;
         font-size: 0.7rem; letter-spacing: 0.2em; font-weight: 500; text-transform: uppercase;
         color: var(--bordeaux); text-decoration: none; white-space: nowrap; padding: 6px 2px;
+        background: none; border: none; cursor: pointer;
       }
       .chosen-row .change-shade:hover { text-decoration: underline; text-underline-offset: 4px; }
+      /* In-card shade picker: expands inside the booking card, no page jump */
+      .shade-picker { border-bottom: 1px solid var(--line); padding: 4px 0 6px; }
+      .shade-opt {
+        display: flex; align-items: center; gap: 12px; width: 100%;
+        background: none; border: none; border-bottom: 1px solid var(--line);
+        padding: 8px 4px; cursor: pointer; text-align: left; color: inherit;
+      }
+      .shade-opt:last-child { border-bottom: none; }
+      .shade-opt .sw {
+        width: 22px; height: 22px; border-radius: 50%; flex: none;
+        border: 1px solid rgba(33, 21, 17, 0.28);
+      }
+      .shade-opt .s-name {
+        font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+        font-size: 1.25rem; font-weight: 500; line-height: 1.1;
+      }
+      .shade-opt:hover .s-name, .shade-opt[aria-pressed="true"] .s-name { color: var(--bordeaux); }
       .pills { display: flex; flex-wrap: wrap; gap: 8px; }
       .pill {
         border: 1px solid var(--line); background: transparent; color: var(--ink);
@@ -302,6 +320,9 @@
         .book-card .pill { padding: 4px 8px; min-height: 1.8rem; font-size: 0.76rem; }
         .book-card .pill small { font-size: 0.6rem; line-height: 1.1; }
         .book-card .chosen-row { padding: 6px 2px; font-size: 1.08rem; }
+        .book-card .shade-opt { padding: 5px 4px; min-height: 2rem; gap: 10px; }
+        .book-card .shade-opt .sw { width: 18px; height: 18px; }
+        .book-card .shade-opt .s-name { font-size: 1.08rem; }
         .book-card .bk-fields { grid-template-columns: 1fr 1fr; gap: 10px; }
         .book-card .field { gap: 3px; }
         .book-card .field label { font-size: 0.58rem; }
@@ -497,8 +518,9 @@
               <p class="bk-label">Your shade</p>
               <div class="chosen-row">
                 <span id="bkToneName">Blush</span>
-                <a class="change-shade" href="#shades">Change shade</a>
+                <button class="change-shade" id="changeShadeBtn" type="button" aria-expanded="false" aria-controls="bkShadePicker">Change shade</button>
               </div>
+              <div class="shade-picker hidden" id="bkShadePicker" role="group" aria-label="Choose a shade"></div>
 
               <p class="bk-label">Day</p>
               <div class="pills" id="dayPills"></div>
@@ -805,6 +827,9 @@
         Array.prototype.forEach.call(toneList.children, function (r) {
           r.setAttribute("aria-pressed", r.dataset.tone === name ? "true" : "false");
         });
+        Array.prototype.forEach.call(document.querySelectorAll("#bkShadePicker .shade-opt"), function (r) {
+          r.setAttribute("aria-pressed", r.dataset.tone === name ? "true" : "false");
+        });
         document.getElementById("bkToneName").textContent = name;
         document.getElementById("archToneName").textContent = name;
         document.getElementById("storyName").textContent = name;
@@ -832,6 +857,33 @@
       });
 
       /* ================= booking card ================= */
+      /* "Change shade" opens the shade choice right here inside the card —
+         all five shades with their colours showing. No jump to the hero. */
+      var shadePicker = document.getElementById("bkShadePicker");
+      var changeShadeBtn = document.getElementById("changeShadeBtn");
+      function closeShadePicker() {
+        shadePicker.classList.add("hidden");
+        changeShadeBtn.setAttribute("aria-expanded", "false");
+      }
+      TONES.forEach(function (t) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "shade-opt"; b.dataset.tone = t.name;
+        b.setAttribute("aria-pressed", t.name === sel.tone ? "true" : "false");
+        b.setAttribute("aria-label", "Shade: " + t.name);
+        b.innerHTML = '<span class="sw" style="background:' + t.color + '"></span><span class="s-name">' + esc(t.name) + "</span>";
+        b.addEventListener("click", function () {
+          pickTone(t.name);
+          closeShadePicker();
+        });
+        b.addEventListener("pointerenter", function () { warmFilm(t); });
+        b.addEventListener("focus", function () { warmFilm(t); });
+        shadePicker.appendChild(b);
+      });
+      changeShadeBtn.addEventListener("click", function () {
+        var nowHidden = shadePicker.classList.toggle("hidden");
+        changeShadeBtn.setAttribute("aria-expanded", nowHidden ? "false" : "true");
+      });
+
       var svcPills = document.getElementById("svcPills");
       SERVICES.forEach(function (s) {
         var b = document.createElement("button");

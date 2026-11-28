@@ -130,7 +130,21 @@
         position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
         object-position: 50% 62%;
       }
-      .arch .wash { position: absolute; inset: 0; pointer-events: none; transition: background-color 0.6s ease, opacity 0.6s ease; }
+      .gl3d { position: absolute; inset: 0; }
+      .gl3d canvas {
+        display: block; width: 100%; height: 100%;
+        cursor: grab; touch-action: pan-y;
+      }
+      .gl3d canvas:active { cursor: grabbing; }
+      .gl-hint {
+        position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+        display: flex; align-items: center; gap: 7px;
+        background: color-mix(in srgb, var(--cream) 88%, transparent);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+        font-size: 0.66rem; letter-spacing: 0.22em; font-weight: 500; text-transform: uppercase;
+        color: var(--ink-2); white-space: nowrap; pointer-events: none;
+      }
+      .gl-hint svg { flex: none; color: var(--rose-deep); }
       .arch .tone-chip {
         position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
         background: var(--cream); border-radius: 999px; padding: 7px 18px 8px;
@@ -369,7 +383,7 @@
           <div>
             <p class="eyebrow">Nail Studio — North Hollywood</p>
             <h1>Pick a tone,<br /><em>watch it change.</em></h1>
-            <p class="lede">Manicures, spa pedicures, gel, acrylics and hand-painted art on Lankershim Blvd. Choose the shade you are feeling — the arch follows.</p>
+            <p class="lede">Manicures, spa pedicures, gel, acrylics and hand-painted art on Lankershim Blvd. Choose the shade you are feeling — the hand turns with it, in 3D, and the polish on its nails changes with your pick. Drag it around.</p>
             <div class="cta-row">
               <a class="btn-rose" href="#book">Book a session</a>
               <a class="text-link" href="#services">See the services</a>
@@ -377,11 +391,13 @@
           </div>
 
           <div class="duo">
-            <div class="arch" id="arch" role="img" aria-label="A manicure in progress, tinted with the tone you pick">
-              <video class="layer" id="archVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-hands-poster.jpg" aria-hidden="true" tabindex="-1">
-                <source src="assets/hero-hands.mp4" type="video/mp4" />
-              </video>
-              <div class="wash" id="archWash"></div>
+            <div class="arch" id="arch" role="img" aria-label="A 3D manicured hand wearing the polish tone you pick — drag to turn it">
+              <video class="layer" id="archVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster-blush.jpg" src="assets/hero-blush.mp4" aria-hidden="true" tabindex="-1"></video>
+              <div class="gl3d hidden" id="gl3d" aria-hidden="true"></div>
+              <div class="gl-hint hidden" id="glHint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                3D — drag to spin
+              </div>
               <div class="tone-chip"><span class="cdot" id="archDot" style="background:#e3b7a4"></span><span id="archToneName">Blush</span></div>
             </div>
 
@@ -596,6 +612,7 @@
       </div>
     </div>
 
+    <script src="assets/three.min.js"></script>
     <script>
       "use strict";
       /* ================= data ================= */
@@ -607,11 +624,11 @@
         { id: "nailart", name: "Nail Art", img: "assets/svc-nailart.jpg", alt: "Colourful hand-painted nail art, a different design on every nail" }
       ];
       var TONES = [
-        { name: "Bordeaux", color: "#6d1420", desc: "Deep wine red, glassy shine", bg: "#efd9cf", wash: "#6d1420", washOp: 0.10, blend: "multiply" },
-        { name: "Cherry", color: "#c8102e", desc: "The classic bright red", bg: "#f6ded2", wash: "#c8102e", washOp: 0.08, blend: "multiply" },
-        { name: "Blush", color: "#e3b7a4", desc: "Barely-there nude pink", bg: "#f3ddd3", wash: "#e3b7a4", washOp: 0, blend: "multiply" },
-        { name: "Pearl", color: "#efe6da", desc: "Milky ivory, soft sheen", bg: "#f6efe0", wash: "#fbf4e4", washOp: 0.30, blend: "normal" },
-        { name: "Cocoa", color: "#4a2c22", desc: "Warm chocolate brown", bg: "#e9d5c3", wash: "#4a2c22", washOp: 0.30, blend: "multiply" }
+        { name: "Bordeaux", color: "#6d1420", desc: "Deep wine red, glassy shine", bg: "#efd9cf", film: "assets/hero-bordeaux.mp4", poster: "assets/hero-poster-bordeaux.jpg" },
+        { name: "Cherry", color: "#c8102e", desc: "The classic bright red", bg: "#f6ded2", film: "assets/hero-cherry.mp4", poster: "assets/hero-poster-cherry.jpg" },
+        { name: "Blush", color: "#e3b7a4", desc: "Barely-there nude pink", bg: "#f3ddd3", film: "assets/hero-blush.mp4", poster: "assets/hero-poster-blush.jpg" },
+        { name: "Pearl", color: "#efe6da", desc: "Milky ivory, soft sheen", bg: "#f6efe0", film: "assets/hero-pearl.mp4", poster: "assets/hero-poster-pearl.jpg" },
+        { name: "Cocoa", color: "#4a2c22", desc: "Warm chocolate brown", bg: "#e9d5c3", film: "assets/hero-cocoa.mp4", poster: "assets/hero-poster-cocoa.jpg" }
       ];
       var TIMES = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM"];
 
@@ -654,12 +671,45 @@
       /* ================= tone picker + arch ================= */
       var sel = { service: null, tone: "Blush", date: null, time: null };
       var arch = document.getElementById("arch");
-      var archWash = document.getElementById("archWash");
       var archVideo = document.getElementById("archVideo");
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) {
         archVideo.removeAttribute("autoplay");
         archVideo.pause();
       }
+      /* Each tone has its own copy of the film with the polish itself
+         re-graded to that shade; switching tone swaps the film and
+         resumes at the same moment so the motion never restarts. */
+      var filmToken = 0;
+      function setFilm(t) {
+        archVideo.poster = t.poster;
+        if ((archVideo.getAttribute("src") || "") === t.film) return;
+        var tok = ++filmToken;
+        var t0 = 0;
+        try { t0 = archVideo.currentTime || 0; } catch (e) {}
+        var resume = !archVideo.paused && !reducedMotion;
+        archVideo.src = t.film;
+        archVideo.addEventListener("loadedmetadata", function onMeta() {
+          archVideo.removeEventListener("loadedmetadata", onMeta);
+          if (tok !== filmToken) return;
+          try {
+            if (isFinite(t0) && t0 > 0 && t0 < (archVideo.duration || 20)) archVideo.currentTime = t0;
+          } catch (e) {}
+          if (resume) { var p = archVideo.play(); if (p && p.catch) p.catch(function () {}); }
+        });
+        archVideo.load();
+      }
+      /* Warm the other tone films in the background so a switch is instant.
+         Skipped when the 3D hero is live — the films are only a fallback. */
+      window.addEventListener("load", function () {
+        if (window.__c9hero3D) return;
+        TONES.forEach(function (t) {
+          if (t.film !== archVideo.getAttribute("src")) {
+            var v = document.createElement("video");
+            v.preload = "auto"; v.muted = true; v.src = t.film;
+          }
+        });
+      });
       var toneList = document.getElementById("toneList");
       var bkToneDots = document.getElementById("bkToneDots");
 
@@ -696,10 +746,11 @@
         document.getElementById("archToneName").textContent = name;
         document.getElementById("archDot").style.background = t.color;
         arch.style.backgroundColor = t.bg;
-        archWash.style.backgroundColor = t.wash;
-        archWash.style.opacity = t.washOp;
-        archWash.style.mixBlendMode = t.blend;
-        arch.setAttribute("aria-label", "A manicure in progress, tinted with the tone " + name);
+        if (window.__c9setTone3D) window.__c9setTone3D(t.color);
+        if (!window.__c9hero3D) setFilm(t);
+        arch.setAttribute("aria-label", window.__c9hero3D
+          ? "A 3D manicured hand wearing the tone " + name + " — drag to turn it"
+          : "A manicure in progress, the polish in the tone " + name);
       }
       pickTone("Blush");
 
@@ -759,17 +810,27 @@
       function slotTaken(iso, t) {
         return bookings.some(function (b) { return b.dateISO === iso && b.time === t && b.status !== "Cancelled"; });
       }
+      function slotPast(t) {
+        /* "2:00 PM" -> minutes since midnight, compared against now */
+        var m = /^(\d+):(\d+)\s*(AM|PM)$/.exec(t);
+        if (!m) return false;
+        var mins = (parseInt(m[1], 10) % 12) * 60 + parseInt(m[2], 10) + (m[3] === "PM" ? 720 : 0);
+        var now = new Date();
+        return mins <= now.getHours() * 60 + now.getMinutes();
+      }
       function buildTimes() {
         timePills.innerHTML = "";
         if (!sel.date) {
           timePills.innerHTML = '<span style="color:var(--muted);font-weight:300;font-size:0.92rem;">Choose a day first</span>';
           return;
         }
+        var isToday = sel.date === todayISO();
         TIMES.forEach(function (t) {
           var b = document.createElement("button");
           b.type = "button"; b.className = "pill slot"; b.textContent = t;
           b.setAttribute("aria-pressed", sel.time === t ? "true" : "false");
           if (slotTaken(sel.date, t)) { b.disabled = true; b.title = "Already booked"; }
+          else if (isToday && slotPast(t)) { b.disabled = true; b.title = "That time has passed today"; }
           b.addEventListener("click", function () {
             sel.time = t;
             Array.prototype.forEach.call(timePills.children, function (c) {
@@ -840,8 +901,14 @@
         var mine = bookings.filter(function (b) { return b.phone.replace(/\D/g, "") === digits && digits.length >= 7; });
         mine.sort(function (a, b) { return (a.dateISO + a.time) < (b.dateISO + b.time) ? -1 : 1; });
         var list = document.getElementById("myList");
-        list.innerHTML = mine.map(function (b) { return apptCard(b, false); }).join("");
+        list.innerHTML = mine.map(function (b) { return apptCard(b, true); }).join("");
         document.getElementById("myEmpty").classList.toggle("hidden", mine.length > 0);
+        list.querySelectorAll("[data-cancel]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var bk = bookings.find(function (x) { return x.ref === btn.dataset.cancel; });
+            if (bk) { bk.status = "Cancelled"; renderMy(phone); buildTimes(); }
+          });
+        });
         return mine.length;
       }
       document.getElementById("myForm").addEventListener("submit", function (e) {
@@ -982,6 +1049,284 @@
           });
         });
       });
+    </script>
+
+    <script>
+      /* ================= 3D hero — real Three.js scene =================
+         A manicured hand — ellipsoid palm, jointed fingers with a gentle
+         curl, an almond nail on every fingertip — on a cream plinth.
+         Drag to turn it; left alone it turns slowly in one direction.
+         The tone picker recolours the polish on the nails for real.
+         If WebGL or three.js is unavailable, the film hero stays. */
+      (function () {
+        "use strict";
+        var container = document.getElementById("gl3d");
+        var hint = document.getElementById("glHint");
+        var video = document.getElementById("archVideo");
+        var archEl = document.getElementById("arch");
+        if (!container || !window.THREE) return;
+        /* Build the scene only after the page itself has parsed, so the
+           heavy first render can never hold up the document load. */
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", function () { setTimeout(init3D, 30); });
+        } else { setTimeout(init3D, 30); }
+
+        function init3D() {
+        var renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        } catch (e) { return; }
+        if (!renderer || !renderer.getContext()) return;
+
+        try {
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFShadowMap;
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.06;
+          container.appendChild(renderer.domElement);
+
+          var scene = new THREE.Scene();
+          var camera = new THREE.PerspectiveCamera(40, 0.77, 0.1, 100);
+
+          /* studio reflections so glass, gloss and brass read as themselves */
+          try {
+            var pmrem = new THREE.PMREMGenerator(renderer);
+            scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+          } catch (e) { /* lights alone still carry the scene */ }
+
+          var key = new THREE.DirectionalLight(0xfff2e2, 2.6);
+          key.position.set(4.5, 7.5, 5);
+          key.castShadow = true;
+          key.shadow.mapSize.set(1024, 1024);
+          key.shadow.camera.left = -4; key.shadow.camera.right = 4;
+          key.shadow.camera.top = 5; key.shadow.camera.bottom = -3;
+          key.shadow.camera.near = 1; key.shadow.camera.far = 22;
+          key.shadow.bias = -0.0004;
+          scene.add(key);
+          var fill = new THREE.DirectionalLight(0xdfe8ff, 0.7);
+          fill.position.set(-6, 3, -1);
+          scene.add(fill);
+          var rim = new THREE.DirectionalLight(0xe3b7a4, 1.1);
+          rim.position.set(-1.5, 4.5, -6.5);
+          scene.add(rim);
+          scene.add(new THREE.AmbientLight(0xfff6ea, 0.35));
+
+          var stage = new THREE.Group();
+          stage.position.y = -1.5;
+          scene.add(stage);
+
+          /* ---- plinth ---- */
+          var plinth = new THREE.Mesh(
+            new THREE.CylinderGeometry(2.42, 2.58, 0.18, 72),
+            new THREE.MeshStandardMaterial({ color: 0xfdf9f1, roughness: 0.55, metalness: 0 })
+          );
+          plinth.position.y = 0.09;
+          plinth.receiveShadow = true;
+          stage.add(plinth);
+          var plinthTrim = new THREE.Mesh(
+            new THREE.TorusGeometry(2.42, 0.022, 12, 90),
+            new THREE.MeshStandardMaterial({ color: 0xc8a24a, roughness: 0.3, metalness: 1 })
+          );
+          plinthTrim.rotation.x = Math.PI / 2;
+          plinthTrim.position.y = 0.18;
+          stage.add(plinthTrim);
+
+          /* ---- the polish colour, worn by every nail on the hand ---- */
+          var startTone = (window.TONES || []).filter(function (t) { return t.name === (window.sel && window.sel.tone); })[0];
+          var polishMat = new THREE.MeshPhysicalMaterial({
+            color: new THREE.Color(startTone ? startTone.color : "#e3b7a4"),
+            roughness: 0.16, metalness: 0,
+            clearcoat: 1, clearcoatRoughness: 0.08,
+            envMapIntensity: 0.9
+          });
+          var targetColor = polishMat.color.clone();
+          window.__c9setTone3D = function (hex) {
+            targetColor.set(hex);
+            rim.color.set(hex).lerp(new THREE.Color(0xffffff), 0.45);
+          };
+
+          /* ---- the hand: an ellipsoid palm, jointed fingers with a
+             gentle curl toward the viewer, and an almond nail on every
+             fingertip in the shared polish material ---- */
+          var skinMat = new THREE.MeshPhysicalMaterial({
+            color: 0xcf9668, roughness: 0.58, metalness: 0,
+            clearcoat: 0.15, clearcoatRoughness: 0.5, envMapIntensity: 0.45
+          });
+
+          var nailShapeH = new THREE.Shape();
+          nailShapeH.moveTo(0, -0.21);
+          nailShapeH.quadraticCurveTo(-0.135, -0.08, -0.12, 0.06);
+          nailShapeH.quadraticCurveTo(-0.105, 0.18, 0, 0.235);
+          nailShapeH.quadraticCurveTo(0.105, 0.18, 0.12, 0.06);
+          nailShapeH.quadraticCurveTo(0.135, -0.08, 0, -0.21);
+          var nailGeoH = new THREE.ExtrudeGeometry(nailShapeH, {
+            depth: 0.028, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.018,
+            bevelSegments: 2, curveSegments: 20, steps: 1
+          });
+          nailGeoH.translate(0, 0, -0.014);
+
+          function makeFinger(len, r0, segProps, curls, nailScale) {
+            var g = new THREE.Group();
+            var parent = g, r = r0, prevLen = 0, first = null, last = null;
+            for (var i = 0; i < segProps.length; i++) {
+              var segLen = len * segProps[i];
+              var rTop = r * (i === segProps.length - 1 ? 0.82 : 0.9);
+              var seg = new THREE.Group();
+              if (i > 0) { seg.position.y = prevLen; seg.rotation.x = curls[i] || 0; }
+              var cyl = new THREE.Mesh(new THREE.CylinderGeometry(rTop, r, segLen, 20), skinMat);
+              cyl.position.y = segLen / 2;
+              cyl.castShadow = true;
+              seg.add(cyl);
+              var tip = new THREE.Mesh(new THREE.SphereGeometry(rTop, 20, 16), skinMat);
+              tip.position.y = segLen;
+              tip.scale.y = 0.85;
+              tip.castShadow = true;
+              seg.add(tip);
+              parent.add(seg);
+              if (i === 0) first = { group: seg, len: segLen, r: r };
+              parent = seg; r = rTop; prevLen = segLen;
+              last = { group: seg, len: segLen, r: rTop };
+            }
+            var nail = new THREE.Mesh(nailGeoH, polishMat);
+            nail.scale.setScalar(nailScale || 1);
+            nail.position.set(0, last.len * 0.5, last.r * 0.88);
+            nail.rotation.x = -0.1;
+            nail.castShadow = true;
+            last.group.add(nail);
+            return { group: g, first: first, last: last };
+          }
+
+          var hand = new THREE.Group();
+          hand.position.y = 0.18;
+          hand.rotation.set(-0.1, 0, 0.05);
+          stage.add(hand);
+
+          var wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.62, 1.05, 28), skinMat);
+          wrist.position.y = 0.52;
+          wrist.castShadow = true;
+          hand.add(wrist);
+
+          var palm = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), skinMat);
+          palm.scale.set(0.92, 1.08, 0.31);
+          palm.position.y = 1.5;
+          palm.castShadow = true;
+          hand.add(palm);
+
+          var thenar = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), skinMat);
+          thenar.scale.set(0.4, 0.58, 0.24);
+          thenar.position.set(-0.52, 1.02, 0.08);
+          thenar.castShadow = true;
+          hand.add(thenar);
+
+          var fingerDefs = [
+            { x: -0.52, len: 1.45, r: 0.15, fan: 0.05, curls: [0, 0.12, 0.2], nail: 1 },
+            { x: -0.17, len: 1.65, r: 0.158, fan: 0.01, curls: [0, 0.1, 0.18], nail: 1.05 },
+            { x: 0.18, len: 1.52, r: 0.15, fan: -0.04, curls: [0, 0.12, 0.2], nail: 1 },
+            { x: 0.53, len: 1.12, r: 0.12, fan: -0.1, curls: [0, 0.16, 0.24], nail: 0.85 }
+          ];
+          var fingers = fingerDefs.map(function (d) {
+            var f = makeFinger(d.len, d.r, [0.44, 0.31, 0.25], d.curls, d.nail);
+            f.group.position.set(d.x, 2.05, 0.02);
+            f.group.rotation.z = d.fan;
+            hand.add(f.group);
+            return f;
+          });
+
+          /* a slim gold band on the ring finger */
+          var band = new THREE.Mesh(
+            new THREE.TorusGeometry(fingers[2].first.r + 0.006, 0.02, 10, 32),
+            new THREE.MeshStandardMaterial({ color: 0xc8a24a, roughness: 0.3, metalness: 1 })
+          );
+          band.rotation.x = Math.PI / 2;
+          band.position.y = fingers[2].first.len * 0.45;
+          fingers[2].first.group.add(band);
+
+          var thumb = makeFinger(1.12, 0.175, [0.52, 0.48], [0, 0.2], 1.15);
+          thumb.group.position.set(-0.8, 0.95, 0.1);
+          thumb.group.rotation.set(0.12, 0, 0.78);
+          hand.add(thumb.group);
+
+          /* ---- framing: fit the whole stage at any arch aspect ---- */
+          function frame() {
+            var w = container.clientWidth || 300;
+            var h = container.clientHeight || 390;
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            var vFov = camera.fov * Math.PI / 180;
+            var hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+            var dist = 2.8 / Math.sin(Math.min(vFov, hFov) / 2) * 1.03;
+            var dir = new THREE.Vector3(0.38, 0.26, 1).normalize();
+            camera.position.copy(dir).multiplyScalar(dist);
+            camera.lookAt(0, 0.25, 0);
+            camera.updateProjectionMatrix();
+          }
+          frame();
+          if (window.ResizeObserver) new ResizeObserver(frame).observe(archEl);
+
+          /* ---- interaction: drag to turn, idle auto-turn one way ---- */
+          var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var rotY = -0.5, tiltX = 0.1, tiltTarget = 0.1;
+          var dragging = false, lastX = 0, lastY = 0, lastInteract = -1e4, velY = 0;
+          var cvs = renderer.domElement;
+          cvs.addEventListener("pointerdown", function (e) {
+            dragging = true; lastX = e.clientX; lastY = e.clientY; velY = 0;
+            lastInteract = performance.now();
+            try { cvs.setPointerCapture(e.pointerId); } catch (err) {}
+          });
+          cvs.addEventListener("pointermove", function (e) {
+            if (!dragging) return;
+            var dx = e.clientX - lastX, dy = e.clientY - lastY;
+            lastX = e.clientX; lastY = e.clientY;
+            rotY += dx * 0.009;
+            velY = dx * 0.009;
+            tiltTarget = Math.max(-0.12, Math.min(0.5, tiltTarget + dy * 0.004));
+            lastInteract = performance.now();
+          });
+          function endDrag() { dragging = false; lastInteract = performance.now(); }
+          cvs.addEventListener("pointerup", endDrag);
+          cvs.addEventListener("pointercancel", endDrag);
+
+          /* ---- run only while the hero is on screen ---- */
+          var inView = true;
+          if (window.IntersectionObserver) {
+            new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { threshold: 0.02 }).observe(archEl);
+          }
+          var lastT = performance.now();
+          var firstFrame = true;
+          (function loop() {
+            requestAnimationFrame(loop);
+            var now = performance.now();
+            var dt = Math.min((now - lastT) / 1000, 0.05);
+            lastT = now;
+            if (!inView || document.hidden) return;
+            if (!dragging) {
+              rotY += velY;
+              velY *= 0.94;
+              if (!reduceMotion && Math.abs(velY) < 0.002 && now - lastInteract > 1400) rotY += dt * 0.3;
+              tiltTarget += (0.1 - tiltTarget) * 0.01;
+            }
+            tiltX += (tiltTarget - tiltX) * 0.08;
+            stage.rotation.y = rotY;
+            stage.rotation.x = tiltX;
+            polishMat.color.lerp(targetColor, 1 - Math.exp(-dt * 7));
+            renderer.render(scene, camera);
+            if (firstFrame) {
+              firstFrame = false;
+              window.__c9hero3D = true;
+              container.classList.remove("hidden");
+              hint.classList.remove("hidden");
+              video.classList.add("hidden");
+              video.pause();
+            }
+          })();
+        } catch (e) {
+          /* any build failure: the film hero stays, untouched */
+          window.__c9hero3D = false;
+          try { container.classList.add("hidden"); } catch (err) {}
+        }
+        }
+      })();
     </script>
   </body>
 </html>

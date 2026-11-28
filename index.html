@@ -187,15 +187,36 @@
       .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 18px; }
       @media (max-width: 620px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } .services-sec { padding-bottom: 62px; } }
       .svc {
+        text-align: center; color: inherit; display: block; width: 100%;
+      }
+      .svc-toggle {
         background: none; border: none; padding: 0; cursor: pointer; min-height: 0;
         text-align: center; color: inherit; display: block; width: 100%;
       }
       .svc .ph { overflow: hidden; aspect-ratio: 4 / 5; background: var(--ivory); }
       .svc .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-      .svc:hover .ph img, .svc:focus-visible .ph img { transform: scale(1.045); }
+      .svc-toggle:hover .ph img, .svc-toggle:focus-visible .ph img { transform: scale(1.045); }
       .svc .s-name { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.55rem; line-height: 1.15; display: block; margin-top: 16px; }
-      .svc:hover .s-name { color: var(--bordeaux); }
+      .svc-toggle:hover .s-name, .svc.selected .s-name { color: var(--bordeaux); }
       .svc .s-note { font-size: 0.72rem; letter-spacing: 0.14em; font-weight: 500; color: var(--muted); text-transform: uppercase; display: block; margin-top: 5px; }
+      .svc .s-more { font-size: 0.72rem; letter-spacing: 0.2em; font-weight: 600; color: var(--bordeaux); text-transform: uppercase; display: block; margin-top: 8px; }
+      /* In-place service details: opens inside the card, page never moves */
+      .svc-detail {
+        margin-top: 16px; background: var(--cream); border: 1px solid var(--line);
+        padding: 16px; text-align: left;
+      }
+      .svc-detail .d-ph { overflow: hidden; aspect-ratio: 16 / 10; background: var(--ivory); margin-bottom: 12px; }
+      .svc-detail .d-ph img { width: 100%; height: 100%; object-fit: cover; }
+      .svc-desc { margin: 0 0 10px; font-size: 0.95rem; font-weight: 300; color: var(--ink-2); }
+      .svc-price-note { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); }
+      .svc-price-note a { color: var(--bordeaux); }
+      .svc-book { width: 100%; padding: 11px 18px; min-height: 2.7rem; font-size: 0.72rem; }
+      .svc-confirm { margin: 12px 0 0; font-size: 0.9rem; font-weight: 500; color: var(--ok); }
+      @media (max-width: 620px) {
+        /* On phones an open card takes the full row so its details stay readable */
+        .svc.open { grid-column: 1 / -1; }
+        .svc.open .svc-toggle .ph { max-width: 210px; margin: 0 auto; }
+      }
       .svc-foot { margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-2); font-weight: 300; font-size: 0.95rem; }
       .svc-foot a { color: var(--bordeaux); }
 
@@ -472,7 +493,7 @@
           <div class="svc-head">
             <p class="eyebrow">The Menu</p>
             <h2>Services, <em>start to finish.</em></h2>
-            <p>Every visit opens with shaping and cuticle care, and closes with the shade you picked above. Tap a service to start a booking with it.</p>
+            <p>Every visit opens with shaping and cuticle care, and closes with the shade you picked above. Tap a service to open its details right here.</p>
           </div>
           <div class="svc-grid" id="svcGrid"></div>
           <p class="svc-foot">Prices are confirmed by phone — call <a href="tel:+18183582154">(818) 358-2154</a>, or see the studio&rsquo;s latest work at <a href="https://www.instagram.com/cloud9noho" target="_blank" rel="noopener">@cloud9noho</a> · 5,335 followers.</p>
@@ -684,15 +705,24 @@
       "use strict";
       /* ================= data ================= */
       var SERVICES = [
-        { id: "acrylics", name: "Acrylic Full Sets", img: "assets/svc-acrylics.jpg", alt: "Long almond acrylic nails with a French finish" },
-        { id: "gelx", name: "Gel X", img: "assets/svc-gel.jpg", alt: "A hand curing under a UV lamp during a Gel X manicure" },
-        { id: "hardgel", name: "Hard Gel", img: "assets/svc-hardgel.jpg", alt: "Glossy nude hard gel nails in close-up" },
-        { id: "dip", name: "Dip Powder", img: "assets/svc-dip.jpg", alt: "A fingertip being dipped into a jar of white dip powder" },
-        { id: "manicure", name: "Manicure", img: "assets/circle-manicure.jpg", alt: "A technician filing a client's nails during a manicure" },
-        { id: "pedicure", name: "Pedicure", img: "assets/pedicure.jpg", alt: "A spa pedicure in progress, feet resting over the pedicure basin" },
-        { id: "nailart", name: "Nail Art", img: "assets/svc-nailart.jpg", alt: "Colourful hand-painted nail art, a different design on every nail" },
-        { id: "waxing", name: "Waxing", img: "assets/svc-waxing.webp", alt: "An eyebrow wax being applied during a salon waxing treatment" },
-        { id: "lashes", name: "Eyelash Extensions", img: "assets/svc-lashes.webp", alt: "Eyelash extensions being applied one lash at a time with tweezers" }
+        { id: "acrylics", name: "Acrylic Full Sets", img: "assets/svc-acrylics.jpg", alt: "Long almond acrylic nails with a French finish",
+          desc: "Acrylic liquid and powder are sculpted over tips or forms to build length and strength, then filed into shape and finished with your shade." },
+        { id: "gelx", name: "Gel X", img: "assets/svc-gel.jpg", alt: "A hand curing under a UV lamp during a Gel X manicure",
+          desc: "Full-coverage soft gel tips are fitted over your natural nails and cured under a lamp, giving instant length with a light, natural feel." },
+        { id: "hardgel", name: "Hard Gel", img: "assets/svc-hardgel.jpg", alt: "Glossy nude hard gel nails in close-up",
+          desc: "A strong builder gel is layered over natural nails or extensions and cured under a UV or LED lamp for a hard, glossy, long-wearing finish." },
+        { id: "dip", name: "Dip Powder", img: "assets/svc-dip.jpg", alt: "A fingertip being dipped into a jar of white dip powder",
+          desc: "Nails are brushed with a base and dipped into fine coloured powder, building colour and strength layer by layer, then sealed with a glossy top coat." },
+        { id: "manicure", name: "Manicure", img: "assets/circle-manicure.jpg", alt: "A technician filing a client's nails during a manicure",
+          desc: "Nails are shaped, cuticles are tidied and cared for, and hands are cleaned up — finished with polish, or buffed and left natural." },
+        { id: "pedicure", name: "Pedicure", img: "assets/pedicure.jpg", alt: "A spa pedicure in progress, feet resting over the pedicure basin",
+          desc: "Feet are soaked and refreshed, nails are trimmed and shaped, cuticles and heels are cared for, and toes are finished with polish." },
+        { id: "nailart", name: "Nail Art", img: "assets/svc-nailart.jpg", alt: "Colourful hand-painted nail art, a different design on every nail",
+          desc: "Hand-painted designs — from fine lines and French tips to chrome, gems and full custom art — painted over your gel or polish." },
+        { id: "waxing", name: "Waxing", img: "assets/svc-waxing.webp", alt: "An eyebrow wax being applied during a salon waxing treatment",
+          desc: "Warm wax is applied and removed to take away unwanted hair and shape the area, then the skin is soothed and cleaned." },
+        { id: "lashes", name: "Eyelash Extensions", img: "assets/svc-lashes.webp", alt: "Eyelash extensions being applied one lash at a time with tweezers",
+          desc: "Individual extensions are attached one by one to your natural lashes to add length and fullness, tailored to the look you want." }
       ];
       var TONES = [
         { name: "Bordeaux", color: "#6d1420", desc: "Deep wine red, glassy shine", finish: "Glassy shine", ink: "#ffffff",
@@ -841,19 +871,57 @@
       pickTone("Blush");
 
       /* ================= services grid ================= */
+      /* Tapping a service opens its details right here, inside its own
+         card — the page never scrolls and never jumps to the booking card.
+         Tapping it again collapses it. "Book this service" inside the
+         expansion only marks the service as chosen in the booking form
+         and confirms it here in place. */
       var svcGrid = document.getElementById("svcGrid");
+      var svcCards = {};
+      function setSvcOpen(entry, open) {
+        entry.detail.classList.toggle("hidden", !open);
+        entry.card.classList.toggle("open", open);
+        entry.toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        entry.more.textContent = open ? "Hide details" : "See details";
+      }
       SERVICES.forEach(function (s) {
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "svc"; b.dataset.service = s.id;
-        b.setAttribute("aria-label", "Book a " + s.name);
-        b.innerHTML =
-          '<span class="ph" style="display:block;"><img src="' + s.img + '" alt="' + esc(s.alt) + '" loading="lazy" /></span>' +
-          '<span class="s-name">' + esc(s.name) + '</span><span class="s-note">Price confirmed by phone</span>';
-        b.addEventListener("click", function () {
-          pickService(s.id);
-          document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+        var card = document.createElement("div");
+        card.className = "svc"; card.dataset.service = s.id;
+        var detailId = "svcDetail-" + s.id;
+        card.innerHTML =
+          '<button type="button" class="svc-toggle" aria-expanded="false" aria-controls="' + detailId + '" aria-label="See details for ' + esc(s.name) + '">' +
+            '<span class="ph" style="display:block;"><img src="' + s.img + '" alt="' + esc(s.alt) + '" loading="lazy" /></span>' +
+            '<span class="s-name">' + esc(s.name) + '</span>' +
+            '<span class="s-note">Price confirmed by phone</span>' +
+            '<span class="s-more">See details</span>' +
+          '</button>' +
+          '<div class="svc-detail hidden" id="' + detailId + '">' +
+            '<span class="d-ph" style="display:block;"><img src="' + s.img + '" alt="' + esc(s.alt) + '" loading="lazy" /></span>' +
+            '<p class="svc-desc">' + esc(s.desc) + '</p>' +
+            '<p class="svc-price-note">Prices confirmed by phone — call <a href="tel:+18183582154">(818) 358-2154</a></p>' +
+            '<button type="button" class="btn-solid svc-book">Book this service</button>' +
+            '<p class="svc-confirm hidden" role="status"></p>' +
+          '</div>';
+        svcGrid.appendChild(card);
+        var entry = {
+          card: card,
+          toggle: card.querySelector(".svc-toggle"),
+          detail: card.querySelector(".svc-detail"),
+          more: card.querySelector(".s-more"),
+          confirm: card.querySelector(".svc-confirm")
+        };
+        svcCards[s.id] = entry;
+        entry.toggle.addEventListener("click", function () {
+          var willOpen = entry.detail.classList.contains("hidden");
+          Object.keys(svcCards).forEach(function (k) { setSvcOpen(svcCards[k], false); });
+          if (willOpen) setSvcOpen(entry, true);
         });
-        svcGrid.appendChild(b);
+        card.querySelector(".svc-book").addEventListener("click", function () {
+          pickService(s.id);
+          Object.keys(svcCards).forEach(function (k) { svcCards[k].confirm.classList.add("hidden"); });
+          entry.confirm.textContent = "Selected — " + s.name + " is set in the booking form below.";
+          entry.confirm.classList.remove("hidden");
+        });
       });
 
       /* ================= booking card ================= */
@@ -896,6 +964,9 @@
         sel.service = id;
         Array.prototype.forEach.call(svcPills.children, function (c) {
           c.setAttribute("aria-pressed", c.dataset.id === id ? "true" : "false");
+        });
+        Object.keys(svcCards).forEach(function (k) {
+          svcCards[k].card.classList.toggle("selected", k === id);
         });
       }
 
@@ -1007,6 +1078,10 @@
         sel.time = null;
         Array.prototype.forEach.call(svcPills.children, function (c) {
           c.setAttribute("aria-pressed", "false");
+        });
+        Object.keys(svcCards).forEach(function (k) {
+          svcCards[k].card.classList.remove("selected");
+          svcCards[k].confirm.classList.add("hidden");
         });
         Array.prototype.forEach.call(dayPills.children, function (c) {
           c.setAttribute("aria-pressed", "false");

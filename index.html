@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>Cloud 9 Nails — Nail Studio in North Hollywood</title>
-    <meta name="description" content="Cloud 9 Nails on Lankershim Blvd, North Hollywood. Manicures, spa pedicures, gel, acrylics and nail art in five signature shades. Pick a shade, book a chair — call (818) 358-2154." />
+    <meta name="description" content="Cloud 9 Nails on Lankershim Blvd, North Hollywood. Acrylic full sets, Gel X, hard gel, dip powder, manicures, pedicures, nail art, waxing and eyelash extensions in five signature shades. Open Mon–Fri 10 AM–7:30 PM, Sat 10 AM–7 PM, closed Sundays. Pick a shade, book a chair — call (818) 358-2154." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
@@ -85,6 +85,12 @@
         text-decoration: none; color: var(--ink); flex: none;
       }
       .logo .cloud { flex: none; color: var(--bordeaux); }
+      .logo img.badge {
+        width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex: none;
+        box-shadow: 0 0 0 1px var(--line);
+      }
+      @media (max-width: 480px) { .logo img.badge { width: 46px; height: 46px; } }
+      footer .logo img.badge { width: 62px; height: 62px; box-shadow: 0 0 0 1px var(--line-light); }
       .logo .word {
         font-family: "Pinyon Script", "Cormorant Garamond", Georgia, cursive;
         font-size: 2.1rem; line-height: 0.85; color: var(--ink); white-space: nowrap; display: block;
@@ -184,8 +190,7 @@
       .svc-head { text-align: center; margin-bottom: 44px; }
       .svc-head h2 { font-size: clamp(2.2rem, 4vw, 3.3rem); }
       .svc-head p { margin: 12px auto 0; max-width: 30rem; color: var(--ink-2); font-weight: 300; }
-      .svc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px 14px; }
-      @media (max-width: 1000px) { .svc-grid { grid-template-columns: repeat(3, 1fr); } }
+      .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 18px; }
       @media (max-width: 620px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } .services-sec { padding-bottom: 62px; } }
       .svc {
         background: none; border: none; padding: 0; cursor: pointer; min-height: 0;
@@ -212,6 +217,12 @@
       .step-row .n { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; color: var(--bordeaux); width: 2.2rem; flex: none; }
       .step-row .s-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; font-weight: 500; }
       .step-row .s-note { margin-left: auto; font-size: 0.84rem; color: var(--muted); font-weight: 300; text-align: right; }
+      .hours-box { margin-top: 30px; border: 1px solid var(--line); padding: 20px 22px 8px; }
+      .hours-box .h-label { font-size: 0.64rem; letter-spacing: 0.3em; font-weight: 600; color: var(--bordeaux); margin: 0 0 6px; text-transform: uppercase; }
+      .hours-box .h-row { display: flex; justify-content: space-between; gap: 18px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+      .hours-box .h-row .h-day { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.15rem; font-weight: 500; }
+      .hours-box .h-row .h-time { color: var(--ink-2); font-weight: 300; text-align: right; }
+      .hours-box .h-row .h-time.closed { color: var(--bordeaux); font-weight: 500; letter-spacing: 0.08em; }
       @media (max-width: 860px) {
         .process { padding: 62px 0; }
         .process .wrap { grid-template-columns: 1fr; gap: 34px; }
@@ -289,20 +300,21 @@
          shade row, day and time pills, name + phone and the Book button —
          fits inside one phone viewport without scrolling. */
       @media (max-width: 640px) {
-        .book-card { margin: -40px 12px 44px; padding: 20px 16px 20px; }
-        .book-card .eyebrow { margin-bottom: 7px; }
-        .book-card h2 { font-size: 1.65rem; margin-bottom: 12px; }
-        .book-card .bk-label { margin: 11px 0 5px; font-size: 0.6rem; }
-        .book-card .pills { gap: 5px; }
-        .book-card .pill { padding: 5px 9px; min-height: 2rem; font-size: 0.8rem; }
+        .book-card { margin: -40px 12px 44px; padding: 18px 14px 18px; }
+        .book-card .eyebrow { margin-bottom: 6px; }
+        .book-card h2 { font-size: 1.55rem; margin-bottom: 10px; }
+        .book-card .bk-label { margin: 9px 0 4px; font-size: 0.58rem; }
+        .book-card .pills { gap: 4px; }
+        .book-card .pill { padding: 4px 8px; min-height: 1.8rem; font-size: 0.76rem; }
         .book-card .pill small { font-size: 0.6rem; line-height: 1.1; }
-        .book-card .chosen-row { padding: 7px 2px; font-size: 1.12rem; }
+        .book-card .chosen-row { padding: 6px 2px; font-size: 1.08rem; }
         .book-card .bk-fields { grid-template-columns: 1fr 1fr; gap: 10px; }
-        .book-card .field { gap: 4px; }
-        .book-card .field label { font-size: 0.6rem; }
-        .book-card .field input { padding: 8px 10px; min-height: 2.35rem; font-size: 0.88rem; }
-        .book-card .form-err { margin-top: 5px; font-size: 0.84rem; }
-        .book-card .cta-book { margin-top: 10px; padding: 11px 18px; min-height: 2.7rem; font-size: 0.74rem; }
+        .book-card .field { gap: 3px; }
+        .book-card .field label { font-size: 0.58rem; }
+        .book-card .field input { padding: 7px 10px; min-height: 2.2rem; font-size: 0.86rem; }
+        .book-card .form-err { margin-top: 4px; font-size: 0.82rem; min-height: 0; }
+        .book-card .form-err:not(:empty) { min-height: 1.2em; }
+        .book-card .cta-book { margin-top: 9px; padding: 10px 18px; min-height: 2.6rem; font-size: 0.72rem; }
       }
 
       /* ---------- my appointments ---------- */
@@ -328,7 +340,7 @@
 
       /* ---------- footer ---------- */
       footer.site { background: var(--bordeaux-ink); color: var(--on-dark); padding: 64px 0 34px; }
-      .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 0.9fr; gap: 34px; }
+      .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.05fr 0.8fr; gap: 34px; }
       @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
       @media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
       .foot-grid .col { display: grid; gap: 9px; font-size: 0.95rem; color: var(--on-dark-2); font-weight: 300; align-content: start; }
@@ -388,8 +400,7 @@
     <header class="bar">
       <div class="wrap">
         <a class="logo" href="#top" aria-label="Cloud 9 Nails — home">
-          <svg class="cloud" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-          <span><span class="word">Cloud <span class="nine">9</span></span><span class="sub">NAILS</span></span>
+          <img class="badge" src="assets/logo.png" alt="Cloud 9 Nails logo" width="660" height="660" />
         </a>
         <nav class="main" aria-label="Main">
           <a href="#shades">Shades</a>
@@ -409,14 +420,14 @@
           <div>
             <p class="eyebrow">Nail Studio — North Hollywood</p>
             <h1>Pick a shade,<br /><em>watch it change.</em></h1>
-            <p class="lede">Manicures, spa pedicures, gel, acrylics and hand-painted art on Lankershim Blvd — finished in one of five signature shades. Pick one and watch a real hand wear it: the polish on its nails changes with your choice.</p>
+            <p class="lede">Acrylic full sets, Gel X, hard gel, dip powder, manicures, pedicures, nail art, waxing and lash extensions on Lankershim Blvd — finished in one of five signature shades. Pick one and watch a real hand wear it: the polish on its nails changes with your choice.</p>
             <div class="cta-row">
               <a class="btn-solid" href="#book">Book a session</a>
               <a class="text-link" href="#services">See the services</a>
             </div>
             <div class="hero-facts">
               <span><b>VISIT</b>5142 Lankershim Blvd<br />North Hollywood, CA 91601</span>
-              <span><b>FOLLOW</b><a href="https://www.instagram.com/cloud9noho" target="_blank" rel="noopener">Instagram — @cloud9noho</a></span>
+              <span><b>FOLLOW</b><a href="https://www.instagram.com/cloud9noho" target="_blank" rel="noopener">Instagram — @cloud9noho · 5,335 followers</a></span>
             </div>
           </div>
 
@@ -448,7 +459,7 @@
             <p>Every visit opens with shaping and cuticle care, and closes with the shade you picked above. Tap a service to start a booking with it.</p>
           </div>
           <div class="svc-grid" id="svcGrid"></div>
-          <p class="svc-foot">Prices are confirmed by phone — call <a href="tel:+18183582154">(818) 358-2154</a>, or see the studio&rsquo;s latest work at <a href="https://www.instagram.com/cloud9noho" target="_blank" rel="noopener">@cloud9noho</a>.</p>
+          <p class="svc-foot">Prices are confirmed by phone — call <a href="tel:+18183582154">(818) 358-2154</a>, or see the studio&rsquo;s latest work at <a href="https://www.instagram.com/cloud9noho" target="_blank" rel="noopener">@cloud9noho</a> · 5,335 followers.</p>
         </div>
       </section>
 
@@ -465,6 +476,12 @@
               <div class="step-row"><span class="n">02</span><span class="s-name">Gel base</span><span class="s-note">two thin coats</span></div>
               <div class="step-row"><span class="n">03</span><span class="s-name">Custom colour pass</span><span class="s-note">your shade, built up</span></div>
               <div class="step-row"><span class="n">04</span><span class="s-name">Finish coat and oil</span><span class="s-note">gloss sealed, cuticles fed</span></div>
+            </div>
+            <div class="hours-box">
+              <p class="h-label">Studio Hours</p>
+              <div class="h-row"><span class="h-day">Monday – Friday</span><span class="h-time">10:00 AM – 7:30 PM</span></div>
+              <div class="h-row"><span class="h-day">Saturday</span><span class="h-time">10:00 AM – 7:00 PM</span></div>
+              <div class="h-row"><span class="h-day">Sunday</span><span class="h-time closed">Closed</span></div>
             </div>
           </div>
         </div>
@@ -548,10 +565,9 @@
         <div class="foot-grid">
           <div class="col">
             <a class="logo" href="#top" aria-label="Cloud 9 Nails — back to top">
-              <svg class="cloud" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-              <span><span class="word">Cloud <span class="nine">9</span></span><span class="sub">NAILS</span></span>
+              <img class="badge" src="assets/logo.png" alt="Cloud 9 Nails logo" width="660" height="660" />
             </a>
-            <span>Manicures · Pedicures · Gel · Acrylics · Nail art</span>
+            <span>Acrylics · Gel X · Hard Gel · Dip Powder · Manicures · Pedicures · Nail Art · Waxing · Lashes</span>
           </div>
           <div class="col">
             <b>VISIT</b>
@@ -562,6 +578,12 @@
             <b>CONTACT</b>
             <a href="tel:+18183582154">(818) 358-2154</a>
             <a href="https://www.instagram.com/cloud9noho" target="_blank" rel="noopener">Instagram — @cloud9noho</a>
+          </div>
+          <div class="col">
+            <b>HOURS</b>
+            <span>Mon – Fri · 10:00 AM – 7:30 PM</span>
+            <span>Saturday · 10:00 AM – 7:00 PM</span>
+            <span>Sunday · Closed</span>
           </div>
           <div class="col">
             <b>BOOK</b>
@@ -644,11 +666,15 @@
       "use strict";
       /* ================= data ================= */
       var SERVICES = [
+        { id: "acrylics", name: "Acrylic Full Sets", img: "assets/svc-acrylics.jpg", alt: "Long almond acrylic nails with a French finish" },
+        { id: "gelx", name: "Gel X", img: "assets/svc-gel.jpg", alt: "A hand curing under a UV lamp during a Gel X manicure" },
+        { id: "hardgel", name: "Hard Gel", img: "assets/svc-hardgel.jpg", alt: "Glossy nude hard gel nails in close-up" },
+        { id: "dip", name: "Dip Powder", img: "assets/svc-dip.jpg", alt: "A fingertip being dipped into a jar of white dip powder" },
         { id: "manicure", name: "Manicure", img: "assets/circle-manicure.jpg", alt: "A technician filing a client's nails during a manicure" },
-        { id: "pedicure", name: "Spa Pedicure", img: "assets/pedicure.jpg", alt: "A spa pedicure in progress, feet resting over the pedicure basin" },
-        { id: "gel", name: "Gel & Gel-X", img: "assets/svc-gel.jpg", alt: "A hand curing under a UV lamp during a gel manicure" },
-        { id: "acrylics", name: "Acrylics", img: "assets/svc-acrylics.jpg", alt: "Long almond acrylic nails with a French finish" },
-        { id: "nailart", name: "Nail Art", img: "assets/svc-nailart.jpg", alt: "Colourful hand-painted nail art, a different design on every nail" }
+        { id: "pedicure", name: "Pedicure", img: "assets/pedicure.jpg", alt: "A spa pedicure in progress, feet resting over the pedicure basin" },
+        { id: "nailart", name: "Nail Art", img: "assets/svc-nailart.jpg", alt: "Colourful hand-painted nail art, a different design on every nail" },
+        { id: "waxing", name: "Waxing", img: "assets/svc-waxing.webp", alt: "An eyebrow wax being applied during a salon waxing treatment" },
+        { id: "lashes", name: "Eyelash Extensions", img: "assets/svc-lashes.webp", alt: "Eyelash extensions being applied one lash at a time with tweezers" }
       ];
       var TONES = [
         { name: "Bordeaux", color: "#6d1420", desc: "Deep wine red, glassy shine", finish: "Glassy shine", ink: "#ffffff",
@@ -667,7 +693,15 @@
           story: "Warm chocolate brown, rich as the name promises. Cocoa is the evening shade — soft, deep, and a little bit mysterious.",
           bg: "#e9d5c3", film: "assets/hero-cocoa.mp4", poster: "assets/hero-poster-cocoa.jpg" }
       ];
-      var TIMES = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM"];
+      /* Slots follow the real studio hours: open 10:00 AM; last slot
+         6:30 PM Mon–Fri, 6:00 PM on Saturdays. Sundays never appear —
+         the salon is closed, so the day picker skips them. */
+      var TIMES_WEEKDAY = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM", "6:30 PM"];
+      var TIMES_SATURDAY = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM"];
+      function timesFor(iso) {
+        var dow = new Date(iso + "T12:00:00").getDay();
+        return dow === 6 ? TIMES_SATURDAY : TIMES_WEEKDAY;
+      }
 
       /* ================= saved data (survives a page reload) ================= */
       var store = {
@@ -693,7 +727,7 @@
         var d = new Date(iso + "T12:00:00");
         return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
       }
-      function todayISO() { return new Date().toISOString().slice(0, 10); }
+      function todayISO() { var n = new Date(); return n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2); }
       function esc(s) {
         return String(s).replace(/[&<>"']/g, function (c) {
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -803,9 +837,15 @@
       }
 
       var dayPills = document.getElementById("dayPills");
-      for (var d = 0; d < 7; d++) {
-        var dt = new Date(); dt.setDate(dt.getDate() + d);
-        var iso = dt.toISOString().slice(0, 10);
+      /* Offer the next seven OPEN days — Sundays are skipped entirely
+         because the salon is closed on Sundays. */
+      var openDays = [];
+      for (var ahead = 0; openDays.length < 7 && ahead < 14; ahead++) {
+        var cand = new Date(); cand.setDate(cand.getDate() + ahead);
+        if (cand.getDay() !== 0) openDays.push(cand);
+      }
+      openDays.forEach(function (dt) {
+        var iso = dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2);
         var db = document.createElement("button");
         db.type = "button"; db.className = "pill rose"; db.dataset.iso = iso;
         db.setAttribute("aria-pressed", "false");
@@ -820,7 +860,7 @@
           });
         })(db, iso);
         dayPills.appendChild(db);
-      }
+      });
 
       var timePills = document.getElementById("timePills");
       function slotTaken(iso, t) {
@@ -841,7 +881,7 @@
           return;
         }
         var isToday = sel.date === todayISO();
-        TIMES.forEach(function (t) {
+        timesFor(sel.date).forEach(function (t) {
           var b = document.createElement("button");
           b.type = "button"; b.className = "pill slot"; b.textContent = t;
           b.setAttribute("aria-pressed", sel.time === t ? "true" : "false");
@@ -862,7 +902,7 @@
         var err = document.getElementById("bkErr");
         var name = document.getElementById("bkName").value.trim();
         var phone = document.getElementById("bkPhone").value.trim();
-        if (!sel.service) { err.textContent = "Pick a service first — manicure, pedicure, gel, acrylics or nail art."; return; }
+        if (!sel.service) { err.textContent = "Pick a service first — tap one of the nine services above."; return; }
         if (!sel.date) { err.textContent = "Pick a day for your visit."; return; }
         if (!sel.time) { err.textContent = "Pick a time — the dark pill marks your slot."; return; }
         if (name.length < 2) { err.textContent = "Please add your name so we can hold the chair for you."; return; }

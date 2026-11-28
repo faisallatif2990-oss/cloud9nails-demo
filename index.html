@@ -114,9 +114,10 @@
 
       /* ---------- hero ---------- */
       .hero .wrap {
-        display: grid; grid-template-columns: 1.02fr 0.88fr 0.82fr; gap: 52px;
+        display: grid; grid-template-columns: 1fr 1.34fr; gap: 54px;
         align-items: center; padding-top: 54px; padding-bottom: 72px;
       }
+      .duo { display: grid; grid-template-columns: 292px 1fr; gap: 32px; align-items: center; }
       .hero h1 { font-size: clamp(2.9rem, 5.1vw, 4.5rem); margin-bottom: 22px; }
       .hero .lede { font-size: 1.05rem; max-width: 26rem; margin: 0 0 30px; }
       .hero .cta-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
@@ -125,11 +126,10 @@
         aspect-ratio: 3 / 3.9; background: #f3ddd3;
         transition: background-color 0.6s ease;
       }
-      .arch img.layer {
+      .arch video.layer {
         position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-        opacity: 0; transition: opacity 0.6s ease;
+        object-position: 50% 62%;
       }
-      .arch img.layer.on { opacity: 1; }
       .arch .wash { position: absolute; inset: 0; pointer-events: none; transition: background-color 0.6s ease, opacity 0.6s ease; }
       .arch .tone-chip {
         position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
@@ -159,13 +159,14 @@
       .rating-num { font-family: "Cormorant Garamond", Georgia, serif; font-size: 4rem; font-weight: 500; line-height: 0.9; }
       .rating-cap { font-size: 0.88rem; color: var(--ink-2); font-weight: 300; padding-bottom: 6px; }
       .rating-cap .stars { color: var(--rose); letter-spacing: 3px; font-size: 0.9rem; display: block; margin-bottom: 2px; }
-      @media (max-width: 1020px) {
-        .hero .wrap { grid-template-columns: 1fr 1fr; gap: 40px; }
-        .hero .rail { grid-column: 1 / -1; }
+      @media (max-width: 1080px) {
+        .hero .wrap { grid-template-columns: 1fr; gap: 42px; }
+        .duo { max-width: 780px; }
       }
       @media (max-width: 680px) {
-        .hero .wrap { grid-template-columns: 1fr; gap: 34px; padding-top: 38px; padding-bottom: 52px; }
-        .arch { aspect-ratio: 3 / 3.4; max-width: 420px; margin: 0 auto; width: 100%; }
+        .hero .wrap { gap: 34px; padding-top: 38px; padding-bottom: 52px; }
+        .duo { grid-template-columns: 1fr; gap: 28px; }
+        .arch { aspect-ratio: 3 / 3.4; max-width: 320px; margin: 0 auto; width: 100%; }
       }
 
       /* ---------- colour bar ---------- */
@@ -375,21 +376,24 @@
             </div>
           </div>
 
-          <div class="arch" id="arch" role="img" aria-label="A manicured hand shown in the tone you pick">
-            <img class="layer on" id="archImgA" src="assets/look-nude.jpg" alt="" />
-            <img class="layer" id="archImgB" src="assets/look-nude.jpg" alt="" />
-            <div class="wash" id="archWash"></div>
-            <div class="tone-chip"><span class="cdot" id="archDot" style="background:#e3b7a4"></span><span id="archToneName">Blush</span></div>
-          </div>
+          <div class="duo">
+            <div class="arch" id="arch" role="img" aria-label="A manicure in progress, tinted with the tone you pick">
+              <video class="layer" id="archVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-hands-poster.jpg" aria-hidden="true" tabindex="-1">
+                <source src="assets/hero-hands.mp4" type="video/mp4" />
+              </video>
+              <div class="wash" id="archWash"></div>
+              <div class="tone-chip"><span class="cdot" id="archDot" style="background:#e3b7a4"></span><span id="archToneName">Blush</span></div>
+            </div>
 
-          <div class="rail">
-            <p class="rail-label">Choose a tone</p>
-            <div id="toneList"></div>
-            <div class="rating-block">
-              <div class="rating-num">3.5</div>
-              <div class="rating-cap">
-                <span class="stars" aria-hidden="true">★★★⯨☆</span>
-                on Google · 99 reviews<br />5142 Lankershim Blvd
+            <div class="rail">
+              <p class="rail-label">Choose a tone</p>
+              <div id="toneList"></div>
+              <div class="rating-block">
+                <div class="rating-num">3.5</div>
+                <div class="rating-cap">
+                  <span class="stars" aria-hidden="true">★★★⯨☆</span>
+                  on Google · 99 reviews<br />5142 Lankershim Blvd
+                </div>
               </div>
             </div>
           </div>
@@ -603,11 +607,11 @@
         { id: "nailart", name: "Nail Art", img: "assets/svc-nailart.jpg", alt: "Colourful hand-painted nail art, a different design on every nail" }
       ];
       var TONES = [
-        { name: "Bordeaux", color: "#6d1420", desc: "Deep wine red, glassy shine", img: "assets/look-softred.webp", bg: "#efd9cf", wash: "#6d1420", washOp: 0.10, blend: "multiply" },
-        { name: "Cherry", color: "#c8102e", desc: "The classic bright red", img: "assets/hero-red.jpg", bg: "#f6ded2", wash: "#c8102e", washOp: 0.08, blend: "multiply" },
-        { name: "Blush", color: "#e3b7a4", desc: "Barely-there nude pink", img: "assets/look-nude.jpg", bg: "#f3ddd3", wash: "#e3b7a4", washOp: 0, blend: "multiply" },
-        { name: "Pearl", color: "#efe6da", desc: "Milky ivory, soft sheen", img: "assets/look-nude.jpg", bg: "#f6efe0", wash: "#fbf4e4", washOp: 0.30, blend: "normal" },
-        { name: "Cocoa", color: "#4a2c22", desc: "Warm chocolate brown", img: "assets/look-nude.jpg", bg: "#e9d5c3", wash: "#4a2c22", washOp: 0.30, blend: "multiply" }
+        { name: "Bordeaux", color: "#6d1420", desc: "Deep wine red, glassy shine", bg: "#efd9cf", wash: "#6d1420", washOp: 0.10, blend: "multiply" },
+        { name: "Cherry", color: "#c8102e", desc: "The classic bright red", bg: "#f6ded2", wash: "#c8102e", washOp: 0.08, blend: "multiply" },
+        { name: "Blush", color: "#e3b7a4", desc: "Barely-there nude pink", bg: "#f3ddd3", wash: "#e3b7a4", washOp: 0, blend: "multiply" },
+        { name: "Pearl", color: "#efe6da", desc: "Milky ivory, soft sheen", bg: "#f6efe0", wash: "#fbf4e4", washOp: 0.30, blend: "normal" },
+        { name: "Cocoa", color: "#4a2c22", desc: "Warm chocolate brown", bg: "#e9d5c3", wash: "#4a2c22", washOp: 0.30, blend: "multiply" }
       ];
       var TIMES = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM"];
 
@@ -650,9 +654,12 @@
       /* ================= tone picker + arch ================= */
       var sel = { service: null, tone: "Blush", date: null, time: null };
       var arch = document.getElementById("arch");
-      var archA = document.getElementById("archImgA"), archB = document.getElementById("archImgB");
       var archWash = document.getElementById("archWash");
-      var archFront = archA, archBack = archB;
+      var archVideo = document.getElementById("archVideo");
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        archVideo.removeAttribute("autoplay");
+        archVideo.pause();
+      }
       var toneList = document.getElementById("toneList");
       var bkToneDots = document.getElementById("bkToneDots");
 
@@ -692,13 +699,7 @@
         archWash.style.backgroundColor = t.wash;
         archWash.style.opacity = t.washOp;
         archWash.style.mixBlendMode = t.blend;
-        if (archFront.getAttribute("src") !== t.img) {
-          archBack.src = t.img;
-          archBack.classList.add("on");
-          archFront.classList.remove("on");
-          var tmp = archFront; archFront = archBack; archBack = tmp;
-        }
-        arch.setAttribute("aria-label", "A manicured hand shown in the tone " + name);
+        arch.setAttribute("aria-label", "A manicure in progress, tinted with the tone " + name);
       }
       pickTone("Blush");
 

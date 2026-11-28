@@ -179,38 +179,6 @@
         .story .s-text { max-width: none; }
       }
 
-      /* ---------- shade stories: text with real nail photography ---------- */
-      .shades-sec { padding: 6px 0 88px; }
-      .shades-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 34px; }
-      .shades-head h2 { font-size: clamp(2.2rem, 4vw, 3.3rem); }
-      .shades-head p { margin: 0; max-width: 21rem; color: var(--ink-2); font-weight: 300; font-size: 0.98rem; }
-      @media (max-width: 760px) { .shades-head { flex-direction: column; align-items: flex-start; gap: 14px; } .shades-sec { padding-bottom: 60px; } }
-      .panels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-      .shade-card {
-        position: relative; border: 1px solid var(--line); background: var(--paper);
-        cursor: pointer; text-align: left; min-height: 0; padding: 0; color: var(--ink);
-        display: flex; flex-direction: column; width: 100%;
-        transition: border-color 0.18s ease, box-shadow 0.18s ease;
-      }
-      .shade-card:hover { border-color: var(--bordeaux); }
-      .shade-card .ph { display: block; overflow: hidden; aspect-ratio: 4 / 3.2; background: var(--ivory); }
-      .shade-card .ph img { width: 100%; height: 100%; object-fit: cover; }
-      .shade-card .p-on {
-        position: absolute; top: 12px; left: 12px; background: #fff; border-radius: 2px;
-        padding: 4px 10px; font-size: 0.6rem; letter-spacing: 0.24em; font-weight: 600;
-        text-transform: uppercase; color: var(--bordeaux); opacity: 0; transition: opacity 0.18s ease;
-      }
-      .shade-card .body { display: flex; flex-direction: column; gap: 5px; padding: 15px 16px 17px; }
-      .shade-card .p-name { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.65rem; line-height: 1.05; display: block; }
-      .shade-card[aria-pressed="true"] .p-name { color: var(--bordeaux); }
-      .shade-card .p-finish { font-size: 0.64rem; letter-spacing: 0.2em; font-weight: 500; text-transform: uppercase; color: var(--muted); display: block; }
-      .shade-card .p-story { font-size: 0.86rem; font-weight: 300; color: var(--ink-2); line-height: 1.5; display: block; }
-      .shade-card[aria-pressed="true"] { border-color: var(--bordeaux); box-shadow: inset 0 0 0 1px var(--bordeaux); }
-      .shade-card[aria-pressed="true"] .p-on { opacity: 1; }
-      @media (max-width: 1000px) { .panels { grid-template-columns: repeat(3, 1fr); } }
-      @media (max-width: 640px) { .panels { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 440px) { .panels { grid-template-columns: 1fr; } }
-
       /* ---------- services: the Paintbox grid ---------- */
       .services-sec { padding: 10px 0 92px; }
       .svc-head { text-align: center; margin-bottom: 44px; }
@@ -231,21 +199,6 @@
       .svc .s-note { font-size: 0.72rem; letter-spacing: 0.14em; font-weight: 500; color: var(--muted); text-transform: uppercase; display: block; margin-top: 5px; }
       .svc-foot { margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-2); font-weight: 300; font-size: 0.95rem; }
       .svc-foot a { color: var(--bordeaux); }
-
-      /* ---------- editorial split: shade stories in big photography ---------- */
-      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
-      .split-panel { position: relative; overflow: hidden; aspect-ratio: 4 / 3.1; background: var(--ivory); }
-      @media (max-width: 760px) { .split-panel { aspect-ratio: 4 / 3.4; } }
-      .split-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      .split-panel .veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(24, 5, 9, 0.62), rgba(24, 5, 9, 0.05) 55%); }
-      .split-panel .cap {
-        position: absolute; inset: auto 0 0 0; padding: 30px; color: #fff; text-align: center;
-        display: flex; flex-direction: column; align-items: center; gap: 8px;
-      }
-      .split-panel .cap .k { font-size: 0.64rem; letter-spacing: 0.32em; font-weight: 500; text-transform: uppercase; opacity: 0.85; margin: 0; }
-      .split-panel .cap h3 { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1.05; margin: 0; }
-      .split-panel .cap p { margin: 0 0 8px; font-weight: 300; font-size: 0.97rem; max-width: 24rem; }
 
       /* ---------- the visit ---------- */
       .process { padding: 92px 0; }
@@ -454,7 +407,7 @@
               <div class="tone-chip"><span id="archToneName">Blush</span></div>
             </div>
 
-            <div class="rail">
+            <div class="rail" id="shades">
               <p class="rail-label">The Shades</p>
               <div id="toneList"></div>
               <div class="story" aria-live="polite">
@@ -464,20 +417,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- 2 · THE SHADES — five bold colour fields -->
-      <section class="shades-sec" id="shades">
-        <div class="wrap">
-          <div class="shades-head">
-            <div>
-              <p class="eyebrow">Shade Storytelling</p>
-              <h2>Five shades,<br /><em>five moods.</em></h2>
-            </div>
-            <p>Every Cloud 9 finish starts from one of these five. Tap a shade to wear it on the hand above — and to carry it into your booking.</p>
-          </div>
-          <div class="panels" id="shadePanels"></div>
         </div>
       </section>
 
@@ -491,32 +430,6 @@
           </div>
           <div class="svc-grid" id="svcGrid"></div>
           <p class="svc-foot">Prices are confirmed by phone — call <a href="tel:+18183582154">(818) 358-2154</a>, or see the studio&rsquo;s latest work at <a href="https://www.instagram.com/cloud9noho" target="_blank" rel="noopener">@cloud9noho</a>.</p>
-        </div>
-      </section>
-
-      <!-- 4 · EDITORIAL SPLIT — the two signature reds-and-nudes stories -->
-      <section class="split-sec" aria-label="Featured shades">
-        <div class="split">
-          <div class="split-panel">
-            <img src="assets/hero-red.jpg" alt="Two hands with glossy cherry-red almond nails" loading="lazy" />
-            <div class="veil"></div>
-            <div class="cap">
-              <p class="k">The Bold One</p>
-              <h3>Cherry</h3>
-              <p>The classic bright red — glassy, glossy, and never out of the room&rsquo;s eye line.</p>
-              <button class="btn-outline on-photo" type="button" data-wear="Cherry">Wear it on the hand</button>
-            </div>
-          </div>
-          <div class="split-panel">
-            <img src="assets/look-nude.jpg" alt="Two hands with a soft milky nude manicure against a grey wall" loading="lazy" />
-            <div class="veil"></div>
-            <div class="cap">
-              <p class="k">The Quiet One</p>
-              <h3>Pearl</h3>
-              <p>Milky ivory with a soft sheen — the shade that goes with absolutely everything.</p>
-              <button class="btn-outline on-photo" type="button" data-wear="Pearl">Wear it on the hand</button>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -810,7 +723,6 @@
         });
       });
       var toneList = document.getElementById("toneList");
-      var shadePanels = document.getElementById("shadePanels");
 
       TONES.forEach(function (t) {
         var b = document.createElement("button");
@@ -820,19 +732,6 @@
         b.innerHTML = '<span><span class="t-name">' + esc(t.name) + '</span><span class="t-desc">' + esc(t.desc) + "</span></span>";
         b.addEventListener("click", function () { pickTone(t.name); });
         toneList.appendChild(b);
-
-        var p = document.createElement("button");
-        p.type = "button"; p.className = "shade-card"; p.dataset.tone = t.name;
-        p.setAttribute("aria-pressed", t.name === sel.tone ? "true" : "false");
-        p.setAttribute("aria-label", "Wear the shade " + t.name + " on the hand");
-        p.innerHTML = '<span class="ph"><img src="' + t.poster + '" alt="A real hand wearing the shade ' + esc(t.name) + '" loading="lazy" /></span>' +
-          '<span class="p-on">On the hand</span>' +
-          '<span class="body"><span class="p-name">' + esc(t.name) + '</span><span class="p-finish">' + esc(t.finish) + '</span><span class="p-story">' + esc(t.story) + "</span></span>";
-        p.addEventListener("click", function () {
-          pickTone(t.name);
-          document.getElementById("top").scrollIntoView({ behavior: "smooth" });
-        });
-        shadePanels.appendChild(p);
       });
 
       function pickTone(name) {
@@ -841,9 +740,6 @@
         sel.tone = name;
         Array.prototype.forEach.call(toneList.children, function (r) {
           r.setAttribute("aria-pressed", r.dataset.tone === name ? "true" : "false");
-        });
-        Array.prototype.forEach.call(shadePanels.children, function (p) {
-          p.setAttribute("aria-pressed", p.dataset.tone === name ? "true" : "false");
         });
         document.getElementById("bkToneName").textContent = name;
         document.getElementById("archToneName").textContent = name;
@@ -854,14 +750,6 @@
         arch.setAttribute("aria-label", "A real hand in motion, the polish in the shade " + name);
       }
       pickTone("Blush");
-
-      /* editorial split: "wear it on the hand" */
-      Array.prototype.forEach.call(document.querySelectorAll("[data-wear]"), function (btn) {
-        btn.addEventListener("click", function () {
-          pickTone(btn.getAttribute("data-wear"));
-          document.getElementById("top").scrollIntoView({ behavior: "smooth" });
-        });
-      });
 
       /* ================= services grid ================= */
       var svcGrid = document.getElementById("svcGrid");

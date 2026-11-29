@@ -102,23 +102,19 @@
       .craft-statement em { font-style: italic; color: var(--gold); }
       .craft-stage {
         position: relative; margin: 56px auto 0; max-width: 620px;
-        aspect-ratio: 1 / 1;
-        border-radius: 24px; overflow: hidden;
-        box-shadow: 0 26px 54px rgba(36, 22, 10, 0.22);
-        background: #efe6d8;
+        aspect-ratio: 1 / 1; overflow: hidden;
       }
       .craft-film {
         display: block; width: 100%; height: 100%;
-        object-fit: contain; object-position: 50% 50%;
+        object-fit: cover; object-position: 50% 50%;
       }
       .craft-caption {
-        position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
-        pointer-events: none; text-align: center; white-space: nowrap;
-        max-width: calc(100% - 40px);
+        position: absolute; left: 0; right: 0; bottom: 30px;
+        pointer-events: none; text-align: center;
         font-family: var(--serif); font-style: italic; font-weight: 500;
-        font-size: clamp(1.15rem, 2.4vw, 1.55rem); line-height: 1.3; color: var(--ink);
-        background: rgba(253, 250, 243, 0.88);
-        padding: 10px 22px 12px; border-radius: 999px;
+        font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.3; color: #fdf8ef;
+        text-shadow: 0 1px 14px rgba(30, 16, 6, 0.65), 0 1px 3px rgba(30, 16, 6, 0.55);
+        padding: 0 20px;
       }
 
       /* ---------- shades ---------- */
@@ -134,23 +130,23 @@
         gap: 48px; align-items: center; max-width: 1060px; margin-left: auto; margin-right: auto;
       }
       .shade-photo {
-        position: relative; overflow: hidden; border-radius: 20px; background: #efe6d8; aspect-ratio: 4 / 4.4;
+        position: relative; overflow: hidden; border-radius: 20px; background: #efe6d8; aspect-ratio: 3 / 2;
         box-shadow: 0 30px 60px rgba(58, 35, 23, 0.18), 0 0 0 1px rgba(169, 126, 70, 0.25);
       }
-      .shade-photo video {
-        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+      .shade-photo img {
+        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;
         transition: opacity 0.85s ease; display: block; opacity: 1;
       }
-      .shade-photo video.is-hidden { opacity: 0; }
+      .shade-photo img.is-hidden { opacity: 0; }
       .shade-side { text-align: center; }
       .bottle { width: 118px; height: auto; margin: 0 auto; filter: drop-shadow(0 18px 18px rgba(58, 35, 23, 0.16)); }
       .bottle .polish-fill { transition: fill 0.85s ease; }
       .shade-name {
         font-family: var(--serif); font-weight: 500; font-size: 2rem; color: #241a12; margin-top: 26px;
       }
-      .shade-dots { margin: 20px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 320px; }
+      .shade-dots { margin: 20px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 350px; }
       .shade-dots button {
-        width: 22px; height: 22px; border-radius: 50%; cursor: pointer;
+        width: 20px; height: 20px; border-radius: 50%; cursor: pointer;
         border: 1px solid rgba(58, 35, 23, 0.22); padding: 0;
         transition: transform 0.15s ease, box-shadow 0.15s ease;
       }
@@ -340,11 +336,11 @@
         .book-pill { padding: 11px 22px; }
         .hero-tap:focus-visible { outline-offset: 2px; }
         .craft { padding: 48px 0; }
-        .craft-stage { margin-top: 40px; border-radius: 18px; }
-        .craft-caption { font-size: 1.02rem; bottom: 14px; max-width: calc(100% - 28px); padding: 8px 16px 9px; }
+        .craft-stage { margin-top: 40px; }
+        .craft-caption { font-size: 1.08rem; bottom: 20px; }
         .shades { padding: 64px 0 72px; }
         .shade-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 44px; }
-        .shade-photo { max-width: 360px; margin: 0 auto; width: 100%; }
+        .shade-photo { max-width: 480px; margin: 0 auto; width: 100%; }
         .pricing { padding-bottom: 64px; }
         .price-card { padding: 34px 24px 30px; }
         .reviews { padding-bottom: 64px; }
@@ -395,12 +391,12 @@
         <div class="wrap">
           <div class="shade-head">
             <h2>Choose your shade</h2>
-            <p>Curated neutrals for a timeless, polished look.</p>
+            <p>Beloved shades, from sheer nudes to classic reds — tap a colour to see it on the nails.</p>
           </div>
           <div class="shade-grid">
             <div class="shade-photo">
-              <video id="shadeVideoA" src="assets/hero-blush.mp4" poster="assets/hero-poster-blush.jpg" autoplay muted loop playsinline aria-label="Polish being brushed onto a steady hand in the Blush shade"></video>
-              <video id="shadeVideoB" class="is-hidden" muted loop playsinline aria-hidden="true"></video>
+              <img id="shadeImgA" src="assets/shade-bubblebath.jpg" alt="Two hands with glossy nails painted in the Bubble Bath shade" />
+              <img id="shadeImgB" class="is-hidden" src="assets/shade-bubblebath.jpg" alt="" aria-hidden="true" />
             </div>
             <div class="shade-side">
               <svg class="bottle" viewBox="0 0 120 264" role="img" aria-label="A salon polish bottle with a tall black cap, filled with the chosen shade">
@@ -409,10 +405,10 @@
                 <rect x="40" y="104" width="40" height="5" fill="#000000" opacity="0.35" />
                 <rect x="45" y="116" width="30" height="10" fill="#ddd2c0" />
                 <path d="M30 128 L90 128 L94 236 Q94 252 78 252 L42 252 Q26 252 26 236 Z" fill="#fffdf8" stroke="#d5c8b2" stroke-width="1.5" />
-                <path class="polish-fill" id="bottleFill" d="M34 138 L86 138 L89 235 Q89 246 78 246 L42 246 Q31 246 31 235 Z" fill="#e3b7a4" />
+                <path class="polish-fill" id="bottleFill" d="M34 138 L86 138 L89 235 Q89 246 78 246 L42 246 Q31 246 31 235 Z" fill="#EAC9BB" />
                 <rect x="38" y="142" width="7" height="94" rx="3.5" fill="#ffffff" opacity="0.38" />
               </svg>
-              <div class="shade-name" id="shadeName">Blush</div>
+              <div class="shade-name" id="shadeName">Bubble Bath</div>
               <div class="shade-dots" id="shadeDots" role="group" aria-label="Choose a shade"></div>
             </div>
           </div>
@@ -549,16 +545,48 @@
     <script>
       /* ================= shades ================= */
       var SHADES = [
-        { name: "Bordeaux", color: "#6d1420", photo: "assets/hero-poster-bordeaux.jpg", film: "assets/hero-bordeaux.mp4" },
-        { name: "Cherry", color: "#c8102e", photo: "assets/hero-poster-cherry.jpg", film: "assets/hero-cherry.mp4" },
-        { name: "Blush", color: "#e3b7a4", photo: "assets/hero-poster-blush.jpg", film: "assets/hero-blush.mp4" },
-        { name: "Pearl", color: "#efe6da", photo: "assets/hero-poster-pearl.jpg", film: "assets/hero-pearl.mp4" },
-        { name: "Cocoa", color: "#4a2c22", photo: "assets/hero-poster-cocoa.jpg", film: "assets/hero-cocoa.mp4" }
+        { name: "Bubble Bath", color: "#EAC9BB", img: "assets/shade-bubblebath.jpg" },
+        { name: "Ballet Slippers", color: "#F3D9D2", img: "assets/shade-balletslippers.jpg" },
+        { name: "Funny Bunny", color: "#F7F3EC", img: "assets/shade-funnybunny.jpg" },
+        { name: "Alpine Snow", color: "#FFFFFF", img: "assets/shade-alpinesnow.jpg" },
+        { name: "Big Apple Red", color: "#C8102E", img: "assets/shade-bigapplered.jpg" },
+        { name: "Dior 999", color: "#B3001B", img: "assets/shade-dior999.jpg" },
+        { name: "I'm Not Really A Waitress", color: "#8E1F2F", img: "assets/shade-waitress.jpg" },
+        { name: "Malaga Wine", color: "#6D1420", img: "assets/shade-malagawine.jpg" },
+        { name: "Rouge Noir", color: "#3D0C11", img: "assets/shade-rougenoir.jpg" },
+        { name: "Burgundy", color: "#800020", img: "assets/shade-burgundy.jpg" },
+        { name: "Cherry", color: "#DE3163", img: "assets/shade-cherry.jpg" },
+        { name: "Cajun Shrimp", color: "#E65C4D", img: "assets/shade-cajunshrimp.jpg" },
+        { name: "Strawberry Margarita", color: "#E75480", img: "assets/shade-strawberrymargarita.jpg" },
+        { name: "Watermelon", color: "#E83E6B", img: "assets/shade-watermelon.jpg" },
+        { name: "Mod About You", color: "#F4C2C2", img: "assets/shade-modaboutyou.jpg" },
+        { name: "Baby Pink", color: "#F8BBD0", img: "assets/shade-babypink.jpg" },
+        { name: "Sugar Daddy", color: "#EFD3C5", img: "assets/shade-sugardaddy.jpg" },
+        { name: "Put It In Neutral", color: "#D9BBA8", img: "assets/shade-putitinneutral.jpg" },
+        { name: "Sand Tropez", color: "#C8A88E", img: "assets/shade-sandtropez.jpg" },
+        { name: "Taupe-Less Beach", color: "#A68B7B", img: "assets/shade-taupelessbeach.jpg" },
+        { name: "You Don't Know Jacques", color: "#6F5B4E", img: "assets/shade-jacques.jpg" },
+        { name: "Chocolate", color: "#4A2C22", img: "assets/shade-chocolate.jpg" },
+        { name: "Espresso", color: "#38231C", img: "assets/shade-espresso.jpg" },
+        { name: "Lincoln Park After Dark", color: "#2B1230", img: "assets/shade-lincolnpark.jpg" },
+        { name: "Bahama Mama", color: "#7B2D43", img: "assets/shade-bahamamama.jpg" },
+        { name: "Mauve", color: "#B784A7", img: "assets/shade-mauve.jpg" },
+        { name: "Lavender", color: "#C3A6D1", img: "assets/shade-lavender.jpg" },
+        { name: "Mint Candy Apple", color: "#A8D8B9", img: "assets/shade-mintcandyapple.jpg" },
+        { name: "Sage", color: "#9CAF88", img: "assets/shade-sage.jpg" },
+        { name: "Bikini So Teeny", color: "#8FA8D8", img: "assets/shade-bikinisoteeny.jpg" },
+        { name: "Denim Blue", color: "#4A6FA5", img: "assets/shade-denimblue.jpg" },
+        { name: "Orange Boîte", color: "#E8641C", img: "assets/shade-orangeboite.jpg" },
+        { name: "Butter Yellow", color: "#F5E29A", img: "assets/shade-butteryellow.jpg" },
+        { name: "Sheer Peach", color: "#F6C39A", img: "assets/shade-sheerpeach.jpg" },
+        { name: "Licorice", color: "#111111", img: "assets/shade-licorice.jpg" },
+        { name: "Chrome Silver", color: "#C0C0C6", img: "assets/shade-chromesilver.jpg" }
       ];
-      var shadeVideoA = document.getElementById("shadeVideoA");
-      var shadeVideoB = document.getElementById("shadeVideoB");
-      var shadeFront = shadeVideoA;   /* the film currently on show */
-      var shadeBack = shadeVideoB;    /* the film waiting underneath */
+      var shadeImgA = document.getElementById("shadeImgA");
+      var shadeImgB = document.getElementById("shadeImgB");
+      var shadeFront = shadeImgA;   /* the picture currently on show */
+      var shadeBack = shadeImgB;    /* the picture waiting underneath */
+      var shadeCurrent = "assets/shade-bubblebath.jpg";
       var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduceMotion) {
         Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) {
@@ -615,20 +643,21 @@
       var shadeName = document.getElementById("shadeName");
       var bottleFill = document.getElementById("bottleFill");
       var shadeDots = document.getElementById("shadeDots");
-      SHADES.forEach(function (s) { var pre = new Image(); pre.src = s.photo; });
+      SHADES.forEach(function (s) { var pre = new Image(); pre.src = s.img; });
       SHADES.forEach(function (s, i) {
         var b = document.createElement("button");
         b.type = "button";
         b.style.background = s.color;
         b.setAttribute("aria-label", "Shade: " + s.name);
-        b.setAttribute("aria-pressed", s.name === "Blush" ? "true" : "false");
+        b.setAttribute("aria-pressed", s.name === "Bubble Bath" ? "true" : "false");
         b.addEventListener("click", function () { pickShade(i); });
         shadeDots.appendChild(b);
       });
       /* The bottle's shade and the colour on the nails change together:
-         the incoming film is loaded underneath, then the two films crossfade
-         over 0.85s while the polish inside the bottle eases to the same colour,
-         so the nails melt from one shade into the next — never a hard cut. */
+         the incoming picture is loaded underneath, then the two pictures
+         crossfade over 0.85s while the polish inside the bottle eases to
+         the same colour, so the nails melt from one shade into the next —
+         never a hard cut. */
       function pickShade(i) {
         var s = SHADES[i];
         bottleFill.setAttribute("fill", s.color);
@@ -636,34 +665,28 @@
         Array.prototype.forEach.call(shadeDots.children, function (d, j) {
           d.setAttribute("aria-pressed", j === i ? "true" : "false");
         });
-        if (shadeFront.getAttribute("src") === s.film) return;
+        if (shadeCurrent === s.img) return;
+        shadeCurrent = s.img;
         var incoming = shadeBack;
         var outgoing = shadeFront;
-        incoming.poster = s.photo;
-        incoming.src = s.film;
-        incoming.setAttribute("aria-label", "Polish being brushed onto a steady hand in the " + s.name + " shade");
+        incoming.src = s.img;
+        incoming.alt = "Two hands with glossy nails painted in the " + s.name + " shade";
         incoming.removeAttribute("aria-hidden");
-        incoming.load();
         var swapped = false;
         var swap = function () {
           if (swapped) return;
           swapped = true;
           incoming.classList.remove("is-hidden");
           outgoing.classList.add("is-hidden");
-          outgoing.removeAttribute("aria-label");
+          outgoing.alt = "";
           outgoing.setAttribute("aria-hidden", "true");
-          if (!reduceMotion) {
-            var played = incoming.play();
-            if (played && played.catch) played.catch(function () {});
-          }
           shadeFront = incoming;
           shadeBack = outgoing;
-          setTimeout(function () { try { outgoing.pause(); } catch (e) {} }, 900);
         };
-        if (incoming.readyState >= 3) {
+        if (incoming.complete && incoming.naturalWidth > 0) {
           swap();
         } else {
-          incoming.addEventListener("canplay", swap, { once: true });
+          incoming.addEventListener("load", swap, { once: true });
           setTimeout(swap, 1200); /* never leave the reader stuck mid-change */
         }
       }

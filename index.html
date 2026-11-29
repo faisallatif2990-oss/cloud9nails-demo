@@ -107,6 +107,19 @@
       .craft-film {
         display: block; width: 100%; height: 100%;
         object-fit: cover; object-position: 50% 50%;
+        /* The film's own background is greyish while the page is cream, so
+           all four edges of the film itself fade out softly and the picture
+           melts into the page — no hard rectangle, border or shadow. The
+           caption is a sibling of the film, not inside it, so the fade
+           never touches the line of text. */
+        -webkit-mask-image:
+          linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%),
+          linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-image:
+          linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%),
+          linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+        mask-composite: intersect;
       }
       .craft-caption {
         position: absolute; left: 0; right: 0; bottom: 30px;

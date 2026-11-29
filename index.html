@@ -85,8 +85,8 @@
         -webkit-tap-highlight-color: transparent;
       }
       .hero-tap:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-      .hero-tap-book { left: 34.2%; top: 40.2%; width: 31.6%; height: 8.2%; }
-      .hero-tap-explore { left: 42.2%; top: 50.6%; width: 15.6%; height: 4.6%; border-radius: 6px; }
+      .hero-tap-book { left: 31.1%; top: 39.8%; width: 37.8%; height: 8.8%; }
+      .hero-tap-explore { left: 40.8%; top: 51.1%; width: 18.7%; height: 4.2%; border-radius: 6px; }
       .visually-hidden {
         position: absolute; width: 1px; height: 1px; overflow: hidden;
         clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
@@ -203,12 +203,15 @@
          (1) the colour itself, clipped by the liquid mask (an alpha mask,
          so the colour can only ever appear where the liquid is — never on
          the cap, never outside the glass, the page cream stays untouched);
-         (2) the bottle photograph multiply-blended over it, so the glass
-         shading and dark edges deepen the colour from above;
-         (3) a highlights-only layer on top, so the glass reflections and
-         the cap's glossy streak shine over the colour — the shade looks
-         sealed inside real glass, with the flat top of the liquid mask
-         reading as the fill level. */
+         (2) the glass layer multiply-blended over it — a version of the
+         bottle photograph whose liquid interior has been lifted to pure
+         white, so the multiply leaves the chosen shade exactly as it is
+         (verified pixel-for-pixel against the dots for all 36 shades);
+         only a thin rim of the glass's own shading survives at the edges
+         of the liquid, so the colour still reads as sealed behind glass;
+         (3) a highlights-only layer on top, its veil inside the liquid
+         softened, so the glass reflections and the cap's glossy streak
+         shine over the colour without washing it out. */
       .bottle { position: relative; width: 132px; margin: 0 auto; filter: drop-shadow(0 18px 18px rgba(58, 35, 23, 0.16)); }
       .bottle-base {
         display: block; width: 100%; height: auto; position: relative;
@@ -279,23 +282,32 @@
         margin-top: 14px; text-align: center;
         font-family: var(--serif); font-style: italic; font-size: 1.12rem; color: var(--gold);
       }
-      .review-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1060px; margin-left: auto; margin-right: auto; }
+      .review-grid { margin-top: 52px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1060px; margin-left: auto; margin-right: auto; }
       .review-card {
-        position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
-        padding: 34px 28px 26px; box-shadow: 0 18px 40px rgba(58, 35, 23, 0.07);
+        position: relative; border: 1px solid var(--line); border-radius: 22px;
+        background: linear-gradient(180deg, #fffdf8 0%, var(--paper) 100%);
+        padding: 38px 32px 30px;
+        box-shadow: 0 24px 48px rgba(58, 35, 23, 0.08), 0 2px 6px rgba(58, 35, 23, 0.04);
+        transition: box-shadow 0.35s ease;
+      }
+      @media (hover: hover) {
+        .review-card:hover {
+          box-shadow: 0 32px 60px rgba(58, 35, 23, 0.11), 0 3px 8px rgba(58, 35, 23, 0.05);
+        }
       }
       .review-card::before {
-        content: "“"; position: absolute; top: 2px; right: 20px;
-        font-family: var(--serif); font-size: 4.2rem; line-height: 1; color: var(--line);
+        content: "“"; position: absolute; top: 6px; right: 22px;
+        font-family: var(--serif); font-size: 4.2rem; line-height: 1;
+        color: var(--gold-soft); opacity: 0.38;
       }
-      .review-stars { color: var(--gold); font-size: 1.05rem; letter-spacing: 0.28em; }
+      .review-stars { color: var(--gold); font-size: 1.18rem; letter-spacing: 0.3em; line-height: 1; }
       .review-card blockquote {
-        margin-top: 14px; font-family: var(--serif); font-style: italic;
-        font-size: 1.06rem; line-height: 1.65; color: var(--ink);
+        margin-top: 16px; font-family: var(--serif); font-style: italic;
+        font-size: 1.07rem; line-height: 1.7; color: var(--ink);
       }
       .review-card .who {
-        margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
-        font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2);
+        margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
+        font-size: 0.8rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2);
       }
 
       /* ---------- booking ---------- */
@@ -488,7 +500,7 @@
             <div class="shade-side">
               <div class="bottle" role="img" aria-label="A real glass nail polish bottle with a tall glossy black cap, filled with the chosen shade">
                 <div class="bottle-color" id="bottleColor"></div>
-                <img class="bottle-base" src="assets/bottle-base.png" alt="" />
+                <img class="bottle-base" src="assets/bottle-glass.png" alt="" />
                 <img class="bottle-shine" src="assets/bottle-shine.png" alt="" aria-hidden="true" />
               </div>
               <div class="shade-name" id="shadeName">Bubble Bath</div>

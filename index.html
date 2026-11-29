@@ -101,25 +101,20 @@
       }
       .craft-statement em { font-style: italic; color: var(--gold); }
       .craft-stage {
-        position: relative; margin: 56px auto 0; max-width: 620px;
-        aspect-ratio: 1 / 1; overflow: hidden;
+        position: relative; margin: 56px 0 0; width: 100%;
+        aspect-ratio: 1344 / 768; overflow: hidden;
       }
       .craft-film {
         display: block; width: 100%; height: 100%;
         object-fit: cover; object-position: 50% 50%;
-        /* The film's own background is greyish while the page is cream, so
-           all four edges of the film itself fade out softly and the picture
-           melts into the page — no hard rectangle, border or shadow. The
-           caption is a sibling of the film, not inside it, so the fade
+        /* The film runs edge to edge across the whole page width, like the
+           hero picture. Its own background is greyish while the page is
+           cream, so the top and bottom edges of the film itself fade out
+           softly and the picture melts into the page — no border or shadow.
+           The caption is a sibling of the film, not inside it, so the fade
            never touches the line of text. */
-        -webkit-mask-image:
-          linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%),
-          linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
-        -webkit-mask-composite: source-in;
-        mask-image:
-          linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%),
-          linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
-        mask-composite: intersect;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
       }
       .craft-caption {
         position: absolute; left: 0; right: 0; bottom: 30px;
@@ -152,8 +147,16 @@
       }
       .shade-photo img.is-hidden { opacity: 0; }
       .shade-side { text-align: center; }
-      .bottle { width: 118px; height: auto; margin: 0 auto; filter: drop-shadow(0 18px 18px rgba(58, 35, 23, 0.16)); }
-      .bottle .polish-fill { transition: fill 0.85s ease; }
+      .bottle { position: relative; width: 132px; margin: 0 auto; filter: drop-shadow(0 18px 18px rgba(58, 35, 23, 0.16)); }
+      .bottle-base { display: block; width: 100%; height: auto; }
+      .bottle-color {
+        position: absolute; inset: 0; background: #EAC9BB;
+        mix-blend-mode: multiply;
+        -webkit-mask-image: url(assets/bottle-liquid-mask.png);
+        mask-image: url(assets/bottle-liquid-mask.png);
+        -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+        transition: background-color 0.85s ease;
+      }
       .shade-name {
         font-family: var(--serif); font-weight: 500; font-size: 2rem; color: #241a12; margin-top: 26px;
       }
@@ -392,10 +395,10 @@
       <section class="craft" aria-label="Polish being painted onto a nail">
         <div class="wrap">
           <p class="craft-statement">Every set is handcrafted with <em>care</em>, precision and the finest products — so your nails feel as beautiful as you look.</p>
-          <div class="craft-stage">
-            <video class="craft-film" src="assets/craft-video.mp4" poster="assets/craft-video-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A brush painting pearlescent pink polish onto a long almond nail, the finger held steady"></video>
-            <span class="craft-caption">Painted by hand, stroke by stroke</span>
-          </div>
+        </div>
+        <div class="craft-stage">
+          <video class="craft-film" src="assets/craft-bow.mp4" poster="assets/craft-bow-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A brush painting a deep pink ribbon bow onto a glossy pink almond nail, the finger held steady"></video>
+          <span class="craft-caption">Painted by hand, stroke by stroke</span>
         </div>
       </section>
 
@@ -412,15 +415,10 @@
               <img id="shadeImgB" class="is-hidden" src="assets/shade-bubblebath.jpg" alt="" aria-hidden="true" />
             </div>
             <div class="shade-side">
-              <svg class="bottle" viewBox="0 0 120 264" role="img" aria-label="A salon polish bottle with a tall black cap, filled with the chosen shade">
-                <rect x="40" y="4" width="40" height="112" rx="7" fill="#17120e" />
-                <rect x="47" y="12" width="6" height="96" rx="3" fill="#ffffff" opacity="0.14" />
-                <rect x="40" y="104" width="40" height="5" fill="#000000" opacity="0.35" />
-                <rect x="45" y="116" width="30" height="10" fill="#ddd2c0" />
-                <path d="M30 128 L90 128 L94 236 Q94 252 78 252 L42 252 Q26 252 26 236 Z" fill="#fffdf8" stroke="#d5c8b2" stroke-width="1.5" />
-                <path class="polish-fill" id="bottleFill" d="M34 138 L86 138 L89 235 Q89 246 78 246 L42 246 Q31 246 31 235 Z" fill="#EAC9BB" />
-                <rect x="38" y="142" width="7" height="94" rx="3.5" fill="#ffffff" opacity="0.38" />
-              </svg>
+              <div class="bottle" role="img" aria-label="A real glass nail polish bottle with a tall glossy black cap, filled with the chosen shade">
+                <img class="bottle-base" src="assets/bottle-base.png" alt="" />
+                <div class="bottle-color" id="bottleColor"></div>
+              </div>
               <div class="shade-name" id="shadeName">Bubble Bath</div>
               <div class="shade-dots" id="shadeDots" role="group" aria-label="Choose a shade"></div>
             </div>
@@ -654,7 +652,7 @@
       }
 
       var shadeName = document.getElementById("shadeName");
-      var bottleFill = document.getElementById("bottleFill");
+      var bottleColor = document.getElementById("bottleColor");
       var shadeDots = document.getElementById("shadeDots");
       SHADES.forEach(function (s) { var pre = new Image(); pre.src = s.img; });
       SHADES.forEach(function (s, i) {
@@ -673,7 +671,7 @@
          never a hard cut. */
       function pickShade(i) {
         var s = SHADES[i];
-        bottleFill.setAttribute("fill", s.color);
+        bottleColor.style.backgroundColor = s.color;
         shadeName.textContent = s.name;
         Array.prototype.forEach.call(shadeDots.children, function (d, j) {
           d.setAttribute("aria-pressed", j === i ? "true" : "false");
